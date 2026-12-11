@@ -42,3 +42,11 @@ jobs:
           else
             echo "Year validation works"
           fi
+      - name: Reject malformed CSV row width
+        run: |
+          if node scripts/validate-indicators.mjs tests/fixtures/malformed-width.csv; then
+            echo "Expected malformed CSV width to fail validation"
+            exit 1
+          else
+            echo "CSV width detection works"
+          fi
