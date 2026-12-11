@@ -50,3 +50,15 @@ jobs:
           else
             echo "CSV width detection works"
           fi
+
+      - name: Build Data Observatory report
+        run: |
+          node scripts/build-observatory-report.mjs tests/fixtures/valid-indicators.csv artifacts/observatory
+          node -e "const r=require('./artifacts/observatory/observatory-report.json'); if(r.totals.records!==1 || r.totals.indicators_with_records!==1 || r.totals.missing_values!==0) process.exit(1); console.log('Observatory report assertions passed')"
+      - name: Retain observatory report
+        uses: actions/upload-artifact@v4
+        with:
+          name: balai-gadang-observatory-report
+          path: artifacts/observatory/
+          if-no-files-found: error
+          retention-days: 30
