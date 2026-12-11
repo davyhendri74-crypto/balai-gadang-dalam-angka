@@ -1,0 +1,2 @@
+indicator_code,year,value,unit,geography_code,geography_level,source_class,source_name,source_url,reference_period,extracted_at,data_type,verification_status,method
+POP_TOTAL,2025,1000,orang,BG,kelurahan,bps,BPS,https://bps.go.id,2025,2026-12-11,official,in_review,,EXTRA
