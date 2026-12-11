@@ -93,3 +93,21 @@ Nama di atas adalah rancangan target; jangan langsung membuat tabel produksi seb
 - Setiap batas RW memiliki asal-usul, tanggal berlaku, dan status validasi.
 - Setiap hasil proyeksi dapat direproduksi dari snapshot data dan versi model.
 - Dashboard tetap informatif ketika sumber gagal diakses, tanpa mengganti missing value menjadi nol.
+
+
+## Register sumber resmi awal (hasil penelusuran 11 Desember 2026)
+
+| Dataset / publikasi | Cakupan yang terkonfirmasi | Pemanfaatan | Batas interpretasi |
+|---|---|---|---|
+| BPS, Kecamatan Koto Tangah Dalam Angka 2024 | Kecamatan Koto Tangah; abstrak menyebut data tahun 2023 dari statistik dasar dan sektoral | Baseline indikator kecamatan dan inventaris tabel yang mungkin memuat kelurahan | Periksa tabel dan unit observasi sebelum mengimpor; jangan menganggap seluruh tabel tersedia pada level kelurahan |
+| BPS, Penduduk menurut kecamatan di Kota Padang 2025 | Kecamatan; Koto Tangah tercatat 213.854 jiwa pada tabel yang ditemukan | Konteks pembanding kecamatan | Bukan angka penduduk Kelurahan Balai Gadang |
+| BPS, Jumlah kelurahan menurut kecamatan 2025 | Kecamatan; Koto Tangah tercatat 13 kelurahan | Validasi konteks administrasi tingkat kecamatan | Bukan daftar batas RW dan bukan statistik Balai Gadang |
+| BPS, Luas wilayah per kecamatan 2025 | Kecamatan; Koto Tangah tercatat 232,25 km² | Konteks geografis kecamatan | Tidak boleh dipakai sebagai luas Kelurahan Balai Gadang |
+
+Tautan sumber:
+- Kecamatan Koto Tangah Dalam Angka 2024: https://padangkota.bps.go.id/id/publication/2024/09/26/2c3f283e436eda26cf2fb307/kecamatan-koto-tangah-dalam-angka-2024.html
+- Penduduk menurut kecamatan 2025: https://padangkota.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw%3D%3D/jumlah-penduduk-laju-pertumbuhan-penduduk-distribusi-persentase-penduduk-kepadatan-penduduk-rasio-jenis-kelamin-penduduk-menurut-kecamatan-di-kota-padang.html
+- Jumlah kelurahan menurut kecamatan 2025: https://padangkota.bps.go.id/id/statistics-table/3/YkVWWFUyNTJTVTloVGpCeFdFVTNaMk5wUzFaUFFUMDkjMw%3D%3D/jumlah-desa-kelurahan-menurut-kecamatan-di-kota-padang--2018.html
+- Luas wilayah per kecamatan 2025: https://padangkota.bps.go.id/id/statistics-table/2/MzQjMg%3D%3D/luas-daerah.html
+
+Catatan: register ini adalah inventaris sumber, bukan hasil impor data ke database. Nilai kecamatan hanya boleh disajikan sebagai pembanding dengan label cakupan kecamatan. Sebelum impor, unduh tabel/publikasi, simpan metadata, cek revisi, definisi, satuan, dan tahun referensi.
