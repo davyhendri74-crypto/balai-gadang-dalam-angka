@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Balai Gadang Indicator Registry",
+  "purpose": "Katalog indikator dan kontrak metadata. Registry ini tidak memuat angka statistik.",
+  "geography_levels": ["kelurahan", "rw", "rt", "titik"],
+  "data_types": ["official", "administrative", "survey", "derived", "estimate", "projection"],
+  "verification_statuses": ["draft", "in_review", "verified", "rejected"],
+  "source_classes": ["bps", "government_admin", "field_survey", "remote_sensing", "research", "other"],
+  "indicators": [
+    {
+      "code": "POP_TOTAL",
+      "name": "Jumlah penduduk",
+      "domain": "demografi",
+      "unit": "orang",
+      "allowed_geography": ["kelurahan", "rw"],
+      "preferred_sources": ["bps", "government_admin"],
+      "minimum_provenance": ["source_name", "source_url", "reference_period", "extracted_at"],
+      "notes": "Angka kecamatan tidak boleh dilabeli sebagai angka kelurahan atau RW."
+    },
+    {
+      "code": "HOUSEHOLDS",
+      "name": "Jumlah rumah tangga/kepala keluarga",
+      "domain": "demografi",
+      "unit": "rumah tangga",
+      "allowed_geography": ["kelurahan", "rw"],
+      "preferred_sources": ["government_admin", "bps"],
+      "minimum_provenance": ["source_name", "reference_period", "extracted_at"],
+      "notes": "Definisi rumah tangga dan kepala keluarga harus dinyatakan secara eksplisit."
+    },
+    {
+      "code": "UMKM_COUNT",
+      "name": "Jumlah unit UMKM",
+      "domain": "ekonomi",
+      "unit": "unit usaha",
+      "allowed_geography": ["kelurahan", "rw"],
+      "preferred_sources": ["government_admin", "field_survey"],
+      "minimum_provenance": ["source_name", "reference_period", "extracted_at"],
+      "notes": "Hindari hitung ganda unit usaha lintas sumber."
+    },
+    {
+      "code": "PUBLIC_FACILITY_COUNT",
+      "name": "Jumlah fasilitas publik",
+      "domain": "layanan_publik",
+      "unit": "unit",
+      "allowed_geography": ["kelurahan", "rw", "titik"],
+      "preferred_sources": ["government_admin", "field_survey"],
+      "minimum_provenance": ["source_name", "reference_period", "extracted_at"],
+      "notes": "Titik koordinat publik harus diperiksa dan tidak boleh mengungkap lokasi sensitif."
+    },
+    {
+      "code": "TREE_COVER_AREA",
+      "name": "Luas tutupan pohon",
+      "domain": "lingkungan",
+      "unit": "hektare",
+      "allowed_geography": ["kelurahan", "rw"],
+      "preferred_sources": ["remote_sensing", "research"],
+      "minimum_provenance": ["source_name", "source_url", "reference_period", "extracted_at", "method"],
+      "notes": "Sertakan sensor/produk, resolusi, sistem koordinat, dan metode klasifikasi."
+    },
+    {
+      "code": "CARBON_STOCK",
+      "name": "Estimasi stok karbon",
+      "domain": "lingkungan",
+      "unit": "tCO2e",
+      "allowed_geography": ["kelurahan", "rw"],
+      "preferred_sources": ["research", "remote_sensing"],
+      "minimum_provenance": ["source_name", "reference_period", "extracted_at", "method"],
+      "notes": "Wajib diberi label estimasi/hasil model, bukan pengukuran langsung jika bukan hasil inventarisasi lapangan."
+    }
+  ],
+  "record_contract": {
+    "required_columns": [
+      "indicator_code", "year", "value", "unit", "geography_code",
+      "geography_level", "source_class", "source_name", "source_url",
+      "reference_period", "extracted_at", "data_type", "verification_status",
+      "method"
+    ],
+    "unique_key": ["indicator_code", "year", "geography_code", "reference_period"],
+    "rules": [
+      "Nilai kosong tidak boleh diganti nol.",
+      "Nilai tanpa sumber dan periode rujukan tidak boleh dipublikasikan.",
+      "Data kecamatan tidak boleh dipetakan sebagai data kelurahan.",
+      "Data estimate dan projection harus diberi label yang terlihat.",
+      "Status verified adalah hasil verifikasi petugas, bukan hasil otomatis validator."
+    ]
+  }
+}
