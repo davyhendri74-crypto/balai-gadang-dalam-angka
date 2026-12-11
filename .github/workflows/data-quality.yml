@@ -1,0 +1,44 @@
+name: Data quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate registry JSON
+        run: node -e "JSON.parse(require('node:fs').readFileSync('data/indicator-registry.json','utf8')); console.log('Registry JSON valid')"
+      - name: Check validator syntax
+        run: node --check scripts/validate-indicators.mjs
+      - name: Accept valid data
+        run: node scripts/validate-indicators.mjs tests/fixtures/valid-indicators.csv
+      - name: Reject duplicate records
+        run: |
+          if node scripts/validate-indicators.mjs tests/fixtures/duplicate-indicators.csv; then
+            echo "Expected duplicate data to fail validation"
+            exit 1
+          else
+            echo "Duplicate detection works"
+          fi
+      - name: Reject malformed year
+        run: |
+          if node scripts/validate-indicators.mjs tests/fixtures/invalid-year.csv; then
+            echo "Expected malformed year to fail validation"
+            exit 1
+          else
+            echo "Year validation works"
+          fi
