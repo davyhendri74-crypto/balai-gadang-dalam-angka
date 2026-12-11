@@ -61,3 +61,13 @@ Laporan memuat jumlah rekaman, indikator yang memiliki observasi, tahun dan kode
 - `data/observatory/observatory-report.md`
 
 Laporan hanya menggambarkan isi berkas masukan. Indikator/tahun yang tidak muncul bukan otomatis bernilai nol atau bukti bahwa data wajib tersedia. Laporan tidak mengesahkan kebenaran sumber. GitHub Actions juga membangun laporan uji dan menyimpannya sebagai workflow artifact selama 30 hari.
+
+## Public Evidence Registry
+
+Bangun ledger bukti yang menghubungkan setiap rekaman indikator dengan kode indikator, periode, wilayah, sumber, tanggal ekstraksi, metode, status verifikasi, serta fingerprint SHA-256:
+
+```bash
+node scripts/build-evidence-registry.mjs path/to/indicators.csv data/observatory/evidence-registry.json
+```
+
+Ledger menyimpan hash berkas masukan dan fingerprint deterministik per rekaman. Fingerprint dapat membantu mendeteksi perubahan isi rekaman, tetapi bukan bukti bahwa sumber eksternal benar, dokumen asli, atau metode penelitian valid. Jangan memasukkan data pribadi atau data mikro sensitif ke berkas publik.
