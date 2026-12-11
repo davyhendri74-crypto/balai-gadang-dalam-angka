@@ -7,6 +7,18 @@ Portal statistik untuk Kelurahan Balai Gadang, Kecamatan Koto Tangah, Kota Padan
 - `config.js` — konfigurasi URL dan anon/publishable key Supabase.
 - `supabase/schema.sql` — rancangan skema database, RLS, dan view agregat publik.
 
+## Tata kelola indikator dan pemeriksaan kualitas data
+- `data/indicator-registry.json` — kamus indikator, satuan, cakupan wilayah yang diizinkan, metadata sumber, dan kontrak rekaman.
+- `scripts/validate-indicators.mjs` — pemeriksaan CSV sebelum data masuk ke proses impor.
+
+Jalankan pemeriksaan dengan Node.js 18 atau lebih baru:
+
+```bash
+node scripts/validate-indicators.mjs path/to/indicators.csv
+```
+
+CSV harus mengikuti kolom wajib pada registry. Pemeriksaan ini mendeteksi masalah struktur, duplikasi kunci, satuan, cakupan wilayah, dan metadata. Status `verified` tetap memerlukan pemeriksaan sumber oleh petugas; lolos validator bukan sertifikasi kebenaran angka.
+
 ## Menjalankan lokal
 Buka `index.html` melalui local web server (misalnya VS Code Live Server). Isi `config.js` setelah project Supabase baru dibuat.
 
