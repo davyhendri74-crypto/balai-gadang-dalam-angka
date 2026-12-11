@@ -46,3 +46,18 @@ Modul lingkungan dapat mengirim data yang sudah disetujui ke tabel `lingkungan_t
 - Jangan memasukkan data simulasi seolah-olah data resmi.
 - Data identitas pemilik/penghuni kost tidak dipublikasikan.
 - Setiap indikator harus memiliki tahun, sumber, tanggal data, dan status verifikasi.
+
+## Balai Gadang Data Observatory
+
+Buat ringkasan cakupan observasi (JSON dan Markdown) dari CSV yang sudah disiapkan:
+
+```bash
+node scripts/validate-indicators.mjs path/to/indicators.csv
+node scripts/build-observatory-report.mjs path/to/indicators.csv data/observatory
+```
+
+Laporan memuat jumlah rekaman, indikator yang memiliki observasi, tahun dan kode wilayah yang teramati, nilai terisi/kosong, status verifikasi, jenis data, serta sumber yang tercatat. File keluaran:
+- `data/observatory/observatory-report.json`
+- `data/observatory/observatory-report.md`
+
+Laporan hanya menggambarkan isi berkas masukan. Indikator/tahun yang tidak muncul bukan otomatis bernilai nol atau bukti bahwa data wajib tersedia. Laporan tidak mengesahkan kebenaran sumber. GitHub Actions juga membangun laporan uji dan menyimpannya sebagai workflow artifact selama 30 hari.
