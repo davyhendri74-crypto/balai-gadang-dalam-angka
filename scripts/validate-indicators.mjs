@@ -65,7 +65,7 @@ records.forEach((r, i) => {
   const warn = msg => warnings.push("Baris " + line + ": " + msg);
   const spec = known.get(r.indicator_code);
   if (!spec) add("indicator_code tidak terdaftar: " + r.indicator_code);
-  if (!/^\\d{4}$/.test(r.year)) add("year harus empat digit.");
+  if (!/^\d{4}$/.test(r.year)) add("year harus empat digit.");
   if (r.value === "") warn("value kosong; dipertahankan sebagai missing, bukan nol.");
   else if (!Number.isFinite(Number(r.value))) add("value harus numerik atau kosong.");
   if (spec && r.unit !== spec.unit) add("unit tidak sesuai registry; seharusnya " + spec.unit + ".");
