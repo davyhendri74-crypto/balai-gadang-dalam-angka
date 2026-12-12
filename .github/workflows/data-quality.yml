@@ -51,6 +51,18 @@ jobs:
             echo "CSV width detection works"
           fi
 
+      - name: Check GeoJSON validator syntax
+        run: node --check scripts/validate-geojson.mjs
+      - name: Accept valid spatial fixture
+        run: node scripts/validate-geojson.mjs tests/fixtures/valid-spatial-fixture.geojson
+      - name: Reject invalid spatial fixture
+        run: |
+          if node scripts/validate-geojson.mjs tests/fixtures/invalid-spatial-fixture.geojson; then
+            echo "Expected invalid GeoJSON to fail validation"
+            exit 1
+          else
+            echo "GeoJSON validation rejects invalid coordinates and duplicate IDs"
+          fi
       - name: Build Data Observatory report
         run: |
           node scripts/build-observatory-report.mjs tests/fixtures/valid-indicators.csv artifacts/observatory
