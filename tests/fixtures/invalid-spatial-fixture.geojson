@@ -1,0 +1,18 @@
+{
+  "type": "FeatureCollection",
+  "name": "invalid_fixture",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "dup",
+      "properties": {},
+      "geometry": {"type": "Polygon", "coordinates": [[[190,-1],[100,-1],[100,-2],[190,-1]]]}
+    },
+    {
+      "type": "Feature",
+      "id": "dup",
+      "properties": {},
+      "geometry": {"type": "Point", "coordinates": [100,-1]}
+    }
+  ]
+}
