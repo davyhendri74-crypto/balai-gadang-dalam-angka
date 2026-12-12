@@ -47,6 +47,14 @@ if (!["public","internal","confidential","personal"].includes(meta.sensitivity))
 if (meta.publication_status === "public" && (meta.verification_status !== "verified" || ["confidential","personal"].includes(meta.sensitivity))) errors.push("Layer public harus verified dan tidak boleh bersifat confidential/personal.");
 if (meta.data_file !== path.basename(geoPath)) errors.push("data_file harus sama dengan nama file GeoJSON yang diuji.");
 if (!nonempty(meta.geometry_type)) errors.push("geometry_type wajib diisi.");
+if (!nonempty(meta.theme)) errors.push("theme wajib berupa teks yang bermakna.");
+if (!nonempty(meta.scale_or_resolution)) errors.push("scale_or_resolution wajib dijelaskan; gunakan 'unknown' bila belum diketahui.");
+if (!nonempty(meta.license)) errors.push("license wajib dicatat; gunakan 'unknown' bila belum diketahui.");
+if (!nonempty(meta.method)) errors.push("method wajib menjelaskan metode atau alasan data belum diketahui.");
+if (!meta.temporal_validity || typeof meta.temporal_validity !== "object") errors.push("temporal_validity wajib berupa objek.");
+if (!meta.geographic_coverage || typeof meta.geographic_coverage !== "object") errors.push("geographic_coverage wajib berupa objek.");
+if (!meta.source || typeof meta.source !== "object") errors.push("source wajib berupa objek.");
+if (!meta.publisher || typeof meta.publisher !== "object") errors.push("publisher wajib berupa objek.");
 if (geo.type !== "FeatureCollection" && geo.type !== "Feature" && geo.type !== "GeometryCollection") errors.push("GeoJSON root tidak dikenali.");
 if (meta.geometry_type && geo.type === "FeatureCollection" && Array.isArray(geo.features)) {
   const types = [...new Set(geo.features.map(f => f?.geometry?.type).filter(Boolean))].sort();
