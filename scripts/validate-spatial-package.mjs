@@ -40,7 +40,13 @@ else { try { const u = new URL(meta.source.url); if (!["https:", "http:"].includ
 if (!meta.publisher || !nonempty(meta.publisher.name)) errors.push("publisher.name wajib diisi.");
 if (!meta.temporal_validity || !nonempty(meta.temporal_validity.valid_from)) errors.push("temporal_validity.valid_from wajib diisi; gunakan 'unknown' jika tidak diketahui.");
 const dateFields = [meta.extracted_at, meta.temporal_validity?.valid_from, meta.temporal_validity?.valid_to].filter(v => v && v !== "unknown");
-for (const value of dateFields) if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(Date.parse(value))) errors.push("Tanggal harus berformat YYYY-MM-DD: " + value);
+for (const value of dateFields) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) { errors.push("Tanggal harus berformat YYYY-MM-DD: " + value); continue; }
+  const [, year, month, day] = match;
+  const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  if (date.getUTCFullYear() !== Number(year) || date.getUTCMonth() !== Number(month) - 1 || date.getUTCDate() !== Number(day)) errors.push("Tanggal kalender tidak valid: " + value);
+}
 if (!["draft","in_review","verified","rejected"].includes(meta.verification_status)) errors.push("verification_status tidak dikenal.");
 if (!["private","internal","public"].includes(meta.publication_status)) errors.push("publication_status harus private/internal/public.");
 if (!["public","internal","confidential","personal"].includes(meta.sensitivity)) errors.push("sensitivity tidak dikenal.");
