@@ -83,3 +83,18 @@ node scripts/validate-geojson.mjs path/to/layer.geojson
 Pemeriksaan meliputi struktur Feature/FeatureCollection/GeometryCollection, tipe geometri, rentang koordinat longitude-latitude WGS 84, penutupan ring Polygon, ID feature duplikat, dan format bbox. CI menguji satu fixture sintetis yang valid dan satu fixture yang sengaja rusak.
 
 **Penting:** fixture pengujian bukan batas resmi Balai Gadang. Validator tidak membuktikan otoritas sumber, ketepatan batas administrasi, validitas topologi penuh, akurasi posisi, resolusi, atau lisensi. Setiap layer produksi tetap harus menyimpan metadata penerbit, tanggal, skala/resolusi, sistem referensi koordinat, metode, lisensi, dan status verifikasi. Jangan mengubah koordinat UTM menjadi longitude-latitude hanya dengan mengganti label CRS; lakukan transformasi koordinat yang benar.
+
+
+## Spatial Provenance Registry dan Publication Gate
+
+Setiap layer spasial produksi harus disertai sidecar metadata JSON. Jalankan pemeriksaan paket:
+
+```bash
+node scripts/validate-spatial-package.mjs path/to/layer.geojson path/to/layer.metadata.json
+```
+
+Kontrak metadata versi `1.0` mewajibkan identitas layer, tema, cakupan geografis dan level administrasi, tipe geometri, CRS `OGC:CRS84`, penerbit, sumber dan URL, tanggal ekstraksi, periode berlaku, skala/resolusi, lisensi, status verifikasi, status publikasi, sensitivitas, metode, serta nama file GeoJSON. Jika disediakan, SHA-256 juga dicocokkan dengan byte file aktual.
+
+Aturan publikasi: layer berstatus `public` wajib berstatus `verified` dan tidak boleh berisi klasifikasi `confidential` atau `personal`. Status yang belum terverifikasi hanya menghasilkan peringatan jika masih privat/internal; ia tidak boleh dipromosikan sebagai fakta resmi. CI menguji paket sintetis yang berlabel bukan batas resmi.
+
+Validator ini adalah quality gate dokumentasi dan konsistensi metadata, bukan sertifikasi kebenaran sumber, legalitas batas, topologi, akurasi posisi, atau lisensi. Untuk produksi, simpan bukti sumber resmi, dokumen izin, tanggal berlaku, riwayat revisi, dan hasil pemeriksaan geospasial independen.
