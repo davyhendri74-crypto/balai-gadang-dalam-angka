@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "layer_id": "synthetic-test-layer",
+  "name": "Synthetic test polygon (not an official boundary)",
+  "theme": "quality_assurance_fixture",
+  "geographic_coverage": {
+    "admin_level": "test_fixture",
+    "name": "Synthetic coordinate extent; not Balai Gadang administrative coverage",
+    "code": null
+  },
+  "geometry_type": "Polygon",
+  "crs": "OGC:CRS84",
+  "publisher": {
+    "name": "Balai Gadang Dalam Angka - automated test fixture"
+  },
+  "source": {
+    "name": "Synthetic fixture generated for software testing",
+    "url": "https://example.org/synthetic-fixture"
+  },
+  "extracted_at": "2026-12-12",
+  "temporal_validity": {
+    "valid_from": "unknown",
+    "valid_to": "unknown"
+  },
+  "scale_or_resolution": "not applicable - synthetic test fixture",
+  "license": "CC0-1.0",
+  "verification_status": "draft",
+  "publication_status": "private",
+  "sensitivity": "internal",
+  "method": "Manually authored synthetic polygon used only to test metadata validation.",
+  "data_file": "valid-spatial-fixture.geojson"
+}
