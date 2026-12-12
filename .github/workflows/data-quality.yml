@@ -63,6 +63,10 @@ jobs:
           else
             echo "GeoJSON validation rejects invalid coordinates and duplicate IDs"
           fi
+      - name: Check spatial package validator syntax
+        run: node --check scripts/validate-spatial-package.mjs
+      - name: Validate spatial metadata package
+        run: node scripts/validate-spatial-package.mjs tests/fixtures/valid-spatial-fixture.geojson tests/fixtures/valid-spatial-fixture.metadata.json
       - name: Build Data Observatory report
         run: |
           node scripts/build-observatory-report.mjs tests/fixtures/valid-indicators.csv artifacts/observatory
