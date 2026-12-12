@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "name": "synthetic_test_layer_not_official_boundary",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "test-001",
+      "properties": {"fixture": true, "official": false},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[100.0,-1.0],[100.1,-1.0],[100.1,-0.9],[100.0,-0.9],[100.0,-1.0]]]
+      }
+    }
+  ]
+}
