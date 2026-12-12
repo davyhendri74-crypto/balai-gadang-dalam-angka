@@ -71,3 +71,15 @@ node scripts/build-evidence-registry.mjs path/to/indicators.csv data/observatory
 ```
 
 Ledger menyimpan hash berkas masukan dan fingerprint deterministik per rekaman. Fingerprint dapat membantu mendeteksi perubahan isi rekaman, tetapi bukan bukti bahwa sumber eksternal benar, dokumen asli, atau metode penelitian valid. Jangan memasukkan data pribadi atau data mikro sensitif ke berkas publik.
+
+## Spatial Intelligence dan validasi GeoJSON
+
+Sebelum layer spasial diproses atau dipublikasikan, jalankan:
+
+```bash
+node scripts/validate-geojson.mjs path/to/layer.geojson
+```
+
+Pemeriksaan meliputi struktur Feature/FeatureCollection/GeometryCollection, tipe geometri, rentang koordinat longitude-latitude WGS 84, penutupan ring Polygon, ID feature duplikat, dan format bbox. CI menguji satu fixture sintetis yang valid dan satu fixture yang sengaja rusak.
+
+**Penting:** fixture pengujian bukan batas resmi Balai Gadang. Validator tidak membuktikan otoritas sumber, ketepatan batas administrasi, validitas topologi penuh, akurasi posisi, resolusi, atau lisensi. Setiap layer produksi tetap harus menyimpan metadata penerbit, tanggal, skala/resolusi, sistem referensi koordinat, metode, lisensi, dan status verifikasi. Jangan mengubah koordinat UTM menjadi longitude-latitude hanya dengan mengganti label CRS; lakukan transformasi koordinat yang benar.
