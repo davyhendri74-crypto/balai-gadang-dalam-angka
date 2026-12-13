@@ -98,3 +98,17 @@ Kontrak metadata versi `1.0` mewajibkan identitas layer, tema, cakupan geografis
 Aturan publikasi: layer berstatus `public` wajib berstatus `verified` dan tidak boleh berisi klasifikasi `confidential` atau `personal`. Status yang belum terverifikasi hanya menghasilkan peringatan jika masih privat/internal; ia tidak boleh dipromosikan sebagai fakta resmi. CI menguji paket sintetis yang berlabel bukan batas resmi.
 
 Validator ini adalah quality gate dokumentasi dan konsistensi metadata, bukan sertifikasi kebenaran sumber, legalitas batas, topologi, akurasi posisi, atau lisensi. Untuk produksi, simpan bukti sumber resmi, dokumen izin, tanggal berlaku, riwayat revisi, dan hasil pemeriksaan geospasial independen.
+
+## Spatial Data Catalog dan Readiness Intelligence
+
+`data/spatial-layer-catalog.json` mencatat kebutuhan layer geospasial, cakupan target, status ketersediaan, status verifikasi, sensitivitas, aturan publikasi, serta bukti yang harus dikumpulkan. Status `planned` berarti layer belum diregistrasi sebagai data produksi; daftar ini bukan klaim bahwa layer sudah tersedia.
+
+Bangun laporan kesiapan:
+
+```bash
+node scripts/build-spatial-readiness.mjs data/spatial-layer-catalog.json data/spatial-readiness
+```
+
+Laporan JSON dan Markdown memisahkan layer planned, registered, available, verified, dan publication-ready. Persentase readiness hanya mengukur pemenuhan syarat publikasi pada katalog, bukan persentase wilayah yang telah dipetakan atau kualitas data lapangan. CI menguji katalog utama dan fixture negatif yang mencoba memublikasikan layer belum terverifikasi/sensitif.
+
+Gunakan laporan ini untuk mengarahkan akuisisi data resmi: batas administrasi, fasilitas publik, tutupan lahan, elevasi, hidrologi/risiko bencana, ekosistem-karbon, dan aksesibilitas. Sebelum menaikkan status layer, lampirkan file data, sidecar metadata, bukti penerbit, tanggal berlaku, lisensi, metode, serta hasil verifikasi. Jangan mengisi status `available` hanya untuk menaikkan skor.
