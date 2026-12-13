@@ -85,10 +85,25 @@ jobs:
         run: |
           node scripts/build-evidence-registry.mjs tests/fixtures/valid-indicators.csv artifacts/observatory/evidence-registry.json
           node -e "const r=require('./artifacts/observatory/evidence-registry.json'); if(r.record_count!==1 || !r.evidence[0].evidence_id.startsWith('sha256:') || !r.input.sha256) process.exit(1); console.log('Evidence Registry assertions passed')"
+      - name: Check spatial readiness builder syntax
+        run: node --check scripts/build-spatial-readiness.mjs
+      - name: Build Spatial Data Readiness report
+        run: |
+          node scripts/build-spatial-readiness.mjs data/spatial-layer-catalog.json artifacts/spatial-readiness
+          node -e "const r=require('./artifacts/spatial-readiness/spatial-readiness.json'); if(r.totals.layers!==7 || r.totals.planned!==7 || r.totals.available!==0 || r.totals.publication_ready!==0 || r.totals.errors!==0) process.exit(1); console.log('Spatial readiness assertions passed')"
+      - name: Reject invalid spatial catalog publication
+        run: |
+          if node scripts/build-spatial-readiness.mjs tests/fixtures/invalid-spatial-catalog.json artifacts/spatial-readiness-invalid; then
+            echo "Expected invalid public spatial catalog to fail"
+            exit 1
+          else
+            echo "Spatial catalog blocks unverified and sensitive public layers"
+          fi
+
       - name: Retain observatory report
         uses: actions/upload-artifact@v4
         with:
           name: balai-gadang-observatory-report
-          path: artifacts/observatory/
+          path: |\n            artifacts/observatory/\n            artifacts/spatial-readiness/
           if-no-files-found: error
           retention-days: 30
