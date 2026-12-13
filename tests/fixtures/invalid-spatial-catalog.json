@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "catalog_id": "negative-publication-test",
+  "layers": [
+    {
+      "layer_id": "test-layer",
+      "name": "Synthetic negative test",
+      "theme": "test",
+      "target_geography": [
+        "test_fixture"
+      ],
+      "availability_status": "planned",
+      "verification_status": "draft",
+      "publication_status": "public",
+      "sensitivity": "internal",
+      "data_file": null,
+      "metadata_file": null,
+      "required_evidence": [
+        "synthetic test evidence"
+      ]
+    }
+  ]
+}
