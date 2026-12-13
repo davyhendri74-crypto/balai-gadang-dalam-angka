@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "catalog_id": "balai-gadang-spatial-catalog",
+  "description": "Daftar kebutuhan dan status kesiapan layer spasial. Status planned berarti belum ada data produksi yang diregistrasi.",
+  "updated_at": "2026-12-13",
+  "layers": [
+    {
+      "layer_id": "administrative-boundaries",
+      "name": "Batas administrasi kelurahan/RW/RT",
+      "theme": "administration",
+      "target_geography": [
+        "kelurahan",
+        "rw",
+        "rt"
+      ],
+      "availability_status": "planned",
+      "verification_status": "draft",
+      "publication_status": "private",
+      "sensitivity": "internal",
+      "data_file": null,
+      "metadata_file": null,
+      "required_evidence": [
+        "dokumen atau portal penerbit resmi",
+        "kode wilayah dan hierarki administrasi",
+        "tanggal berlaku",
+        "metode delineasi dan skala"
+      ]
+    },
+    {
+      "layer_id": "public-facilities",
+      "name": "Fasilitas publik dan layanan dasar",
+      "theme": "public-services",
+      "target_geography": [
+        "kelurahan",
+        "rw",
+        "titik"
+      ],
+      "availability_status": "planned",
+      "verification_status": "draft",
+      "publication_status": "private",
+      "sensitivity": "internal",
+      "data_file": null,
+      "metadata_file": null,
+      "required_evidence": [
+        "daftar fasilitas dari instansi berwenang",
+        "koordinat dan tanggal verifikasi lapangan",
+        "status operasional",
+        "aturan privasi lokasi sensitif"
+      ]
+    },
+    {
+      "layer_id": "land-cover",
+      "name": "Tutupan dan penggunaan lahan",
+      "theme": "environment",
+      "target_geography": [
+        "kelurahan",
+        "rw",
+        "polygon"
+      ],
+      "availability_status": "planned",
+      "verification_status": "draft",
+      "publication_status": "private",
+      "sensitivity": "internal",
+      "data_file": null,
+      "metadata_file": null,
+      "required_evidence": [
+        "sumber citra dan tanggal akuisisi",
+        "resolusi spasial",
+        "metode klasifikasi dan akurasi",
+        "lisensi penggunaan"
+      ]
+    },
+    {
+      "layer_id": "elevation-terrain",
+      "name": "Elevasi, kemiringan, dan bentuklahan",
+      "theme": "physical-geography",
+      "target_geography": [
+        "kelurahan",
+        "rw",
+        "raster"
+      ],
+      "availability_status": "planned",
+      "verification_status": "draft",
+      "publication_status": "private",
+      "sensitivity": "internal",
+      "data_file": null,
+      "metadata_file": null,
+      "required_evidence": [
+        "sumber DEM dan tanggal",
+        "resolusi dan vertical datum",
+        "metode turunan slope/aspect",
+        "validasi elevasi"
+      ]
+    },
+    {
+      "layer_id": "hydrology-disaster-risk",
+      "name": "Hidrologi dan risiko bencana",
+      "theme": "disaster-resilience",
+      "target_geography": [
+        "kelurahan",
+        "rw",
+        "polygon",
+        "line"
+      ],
+      "availability_status": "planned",
+      "verification_status": "draft",
+      "publication_status": "private",
+      "sensitivity": "internal",
+      "data_file": null,
+      "metadata_file": null,
+      "required_evidence": [
+        "sumber resmi kebencanaan/hidrologi",
+        "periode dan skenario bahaya",
+        "metode pemodelan dan ketidakpastian",
+        "pemeriksaan otoritas terkait"
+      ]
+    },
+    {
+      "layer_id": "ecosystem-carbon",
+      "name": "Ekosistem, rehabilitasi, dan stok karbon",
+      "theme": "climate-carbon",
+      "target_geography": [
+        "kelurahan",
+        "rw",
+        "plot",
+        "polygon"
+      ],
+      "availability_status": "planned",
+      "verification_status": "draft",
+      "publication_status": "private",
+      "sensitivity": "internal",
+      "data_file": null,
+      "metadata_file": null,
+      "required_evidence": [
+        "desain inventarisasi dan lokasi plot",
+        "protokol pengukuran dan faktor emisi",
+        "tanggal pengukuran",
+        "metode estimasi dan ketidakpastian"
+      ]
+    },
+    {
+      "layer_id": "mobility-accessibility",
+      "name": "Jaringan jalan dan aksesibilitas layanan",
+      "theme": "connectivity",
+      "target_geography": [
+        "kelurahan",
+        "rw",
+        "line"
+      ],
+      "availability_status": "planned",
+      "verification_status": "draft",
+      "publication_status": "private",
+      "sensitivity": "internal",
+      "data_file": null,
+      "metadata_file": null,
+      "required_evidence": [
+        "sumber jaringan dan lisensi",
+        "tanggal pembaruan",
+        "metode analisis aksesibilitas",
+        "validasi lapangan"
+      ]
+    }
+  ]
+}
