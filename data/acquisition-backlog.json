@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.0",
+  "backlog_id": "balai-gadang-data-acquisition-backlog",
+  "reviewed_at": "2026-12-14",
+  "policy": "Work queue only. No item is evidence of dataset availability or successful acquisition. Do not substitute city/district values for kelurahan/RW/RT observations. Record exact dataset identity, original geography, period, license, extraction evidence and file checksum before promotion.",
+  "priority_scale": "P1 critical, P2 high, P3 normal. Priority is a planning label, not a data quality score.",
+  "items": [
+    {
+      "task_id": "BPS-KT-POP-2024",
+      "source_id": "bps-padang",
+      "dataset_target": "Kecamatan Koto Tangah Dalam Angka 2024 — population tables and kelurahan-level tables if published",
+      "theme": "demography",
+      "target_geography": "kelurahan",
+      "required_period": {
+        "start_year": 2023,
+        "end_year": 2023
+      },
+      "priority": "P1",
+      "status": "discovery_pending",
+      "exact_dataset_url": null,
+      "dataset_identifier": null,
+      "expected_format": [
+        "PDF",
+        "XLSX",
+        "HTML"
+      ],
+      "required_evidence": [
+        "official publication/table URL",
+        "table number and title",
+        "original geography level",
+        "reference year",
+        "publisher and release date",
+        "license/terms review",
+        "downloaded file SHA-256"
+      ],
+      "output_target": "data/raw/bps/",
+      "geographic_rule": "Only record Balai Gadang values if the source explicitly reports Balai Gadang. Kecamatan aggregate must remain kecamatan.",
+      "blockers": [
+        "Find exact publication table and determine whether Balai Gadang is separately reported."
+      ]
+    },
+    {
+      "task_id": "BPS-KT-SOCIAL-2024",
+      "source_id": "bps-padang",
+      "dataset_target": "Kecamatan Koto Tangah Dalam Angka 2024 — education, health, social protection and public facility tables",
+      "theme": "social-and-public-services",
+      "target_geography": "original_source_level",
+      "required_period": {
+        "start_year": 2023,
+        "end_year": 2023
+      },
+      "priority": "P1",
+      "status": "discovery_pending",
+      "exact_dataset_url": null,
+      "dataset_identifier": null,
+      "expected_format": [
+        "PDF",
+        "XLSX",
+        "HTML"
+      ],
+      "required_evidence": [
+        "official table URL",
+        "table title and number",
+        "original geography level",
+        "reference year",
+        "publisher and release date",
+        "license/terms review",
+        "downloaded file SHA-256"
+      ],
+      "output_target": "data/raw/bps/",
+      "geographic_rule": "Keep source geography unchanged; do not infer kelurahan values from kecamatan totals.",
+      "blockers": [
+        "Identify exact tables and their geographic granularity."
+      ]
+    },
+    {
+      "task_id": "BPS-PADANG-ECON-2025",
+      "source_id": "bps-padang",
+      "dataset_target": "Kota Padang Dalam Angka 2025 — economy, employment, poverty and price context",
+      "theme": "economy",
+      "target_geography": "city",
+      "required_period": {
+        "start_year": 2024,
+        "end_year": 2024
+      },
+      "priority": "P2",
+      "status": "discovery_pending",
+      "exact_dataset_url": null,
+      "dataset_identifier": null,
+      "expected_format": [
+        "PDF",
+        "XLSX",
+        "HTML"
+      ],
+      "required_evidence": [
+        "official publication URL",
+        "table title and number",
+        "reference year",
+        "publisher and release date",
+        "license/terms review",
+        "downloaded file SHA-256"
+      ],
+      "output_target": "data/raw/bps/",
+      "geographic_rule": "City-level context only; never label as Balai Gadang statistics.",
+      "blockers": [
+        "Identify tables relevant to the kelurahan context and exact observation years."
+      ]
+    },
+    {
+      "task_id": "PADANG-ADMIN-BOUNDARIES",
+      "source_id": "geoportal-padang",
+      "dataset_target": "Official administrative boundary layer for Kelurahan Balai Gadang and, if available, RW/RT boundaries",
+      "theme": "administrative-boundaries",
+      "target_geography": "kelurahan-rw-rt",
+      "required_period": {
+        "start_year": 2026,
+        "end_year": 2026
+      },
+      "priority": "P1",
+      "status": "discovery_pending",
+      "exact_dataset_url": null,
+      "dataset_identifier": null,
+      "expected_format": [
+        "GeoJSON",
+        "GPKG",
+        "SHP",
+        "WFS"
+      ],
+      "required_evidence": [
+        "layer catalog record",
+        "publisher/authority",
+        "administrative code",
+        "validity date",
+        "CRS",
+        "scale or positional accuracy",
+        "license",
+        "metadata sidecar",
+        "file SHA-256"
+      ],
+      "output_target": "data/spatial/raw/",
+      "geographic_rule": "Do not publish unofficial or inferred RW/RT boundaries as authoritative.",
+      "blockers": [
+        "Find authoritative layer and confirm permission, scale, CRS and administrative validity."
+      ]
+    },
+    {
+      "task_id": "PADANG-FACILITIES",
+      "source_id": "geoportal-padang",
+      "dataset_target": "Official public facility locations and attributes (education, health, worship, public service)",
+      "theme": "public-facilities",
+      "target_geography": "point-or-original-source-level",
+      "required_period": {
+        "start_year": 2025,
+        "end_year": 2026
+      },
+      "priority": "P2",
+      "status": "discovery_pending",
+      "exact_dataset_url": null,
+      "dataset_identifier": null,
+      "expected_format": [
+        "GeoJSON",
+        "GPKG",
+        "CSV",
+        "WFS"
+      ],
+      "required_evidence": [
+        "catalog record",
+        "publisher",
+        "feature date",
+        "field definitions",
+        "CRS",
+        "license",
+        "sensitivity review",
+        "file SHA-256"
+      ],
+      "output_target": "data/spatial/raw/",
+      "geographic_rule": "Do not expose personal or sensitive facility records; distinguish official locations from crowdsourced points.",
+      "blockers": [
+        "Identify available layers and determine freshness and coverage."
+      ]
+    },
+    {
+      "task_id": "BNPB-PADANG-EVENTS",
+      "source_id": "bnpb-data-portal",
+      "dataset_target": "Disaster event records relevant to Kota Padang with event date, type and geographic identifiers",
+      "theme": "disaster-events",
+      "target_geography": "original_source_level",
+      "required_period": {
+        "start_year": 2019,
+        "end_year": 2026
+      },
+      "priority": "P1",
+      "status": "discovery_pending",
+      "exact_dataset_url": null,
+      "dataset_identifier": null,
+      "expected_format": [
+        "CSV",
+        "XLSX",
+        "JSON",
+        "API"
+      ],
+      "required_evidence": [
+        "dataset identifier and API/package URL",
+        "publisher",
+        "event definitions",
+        "period and update date",
+        "geographic granularity",
+        "license",
+        "extraction timestamp",
+        "raw response/file SHA-256"
+      ],
+      "output_target": "data/raw/bnpb/",
+      "geographic_rule": "Only assign events to Balai Gadang when original records or verified coordinates support the assignment.",
+      "blockers": [
+        "Search CKAN catalog and inspect individual dataset metadata and terms."
+      ]
+    },
+    {
+      "task_id": "INARISK-PADANG-LAYERS",
+      "source_id": "inarisk-padang",
+      "dataset_target": "InaRISK hazard/risk layers covering Kota Padang; inspect whether source layer supports valid Balai Gadang extraction",
+      "theme": "hazard-and-risk",
+      "target_geography": "original_raster_or_vector_coverage",
+      "required_period": {
+        "start_year": 2026,
+        "end_year": 2026
+      },
+      "priority": "P1",
+      "status": "discovery_pending",
+      "exact_dataset_url": null,
+      "dataset_identifier": null,
+      "expected_format": [
+        "WMS",
+        "WFS",
+        "GeoTIFF",
+        "GeoJSON",
+        "PDF"
+      ],
+      "required_evidence": [
+        "layer/service identifier",
+        "methodology",
+        "resolution or scale",
+        "reference date",
+        "CRS",
+        "license",
+        "extraction extent",
+        "processing steps",
+        "validation evidence",
+        "file SHA-256"
+      ],
+      "output_target": "data/spatial/raw/",
+      "geographic_rule": "City-scale dashboard values cannot be downscaled to Balai Gadang without a defensible method, ancillary data and validation.",
+      "blockers": [
+        "Locate authoritative downloadable service and document resolution, methodology and license."
+      ]
+    },
+    {
+      "task_id": "BG-LANDCOVER-BASELINE",
+      "source_id": "geoportal-padang",
+      "dataset_target": "Land cover baseline suitable for Balai Gadang; compare official local layers with documented remote-sensing products",
+      "theme": "land-cover",
+      "target_geography": "kelurahan-extent",
+      "required_period": {
+        "start_year": 2021,
+        "end_year": 2026
+      },
+      "priority": "P2",
+      "status": "discovery_pending",
+      "exact_dataset_url": null,
+      "dataset_identifier": null,
+      "expected_format": [
+        "GeoTIFF",
+        "GPKG",
+        "WMS",
+        "WCS"
+      ],
+      "required_evidence": [
+        "product/provider",
+        "acquisition date",
+        "spatial resolution",
+        "classification legend",
+        "CRS",
+        "license",
+        "processing workflow",
+        "accuracy assessment",
+        "file SHA-256"
+      ],
+      "output_target": "data/spatial/raw/",
+      "geographic_rule": "Clearly label remote-sensing classification and uncertainty; do not describe it as official cadastral land use.",
+      "blockers": [
+        "Select a documented product and confirm licensing, resolution and validation options."
+      ]
+    }
+  ]
+}
