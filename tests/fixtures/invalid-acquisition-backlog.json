@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "backlog_id": "balai-gadang-data-acquisition-backlog",
+  "reviewed_at": "2026-12-14",
+  "policy": "Work queue only. No item is evidence of dataset availability or successful acquisition. Do not substitute city/district values for kelurahan/RW/RT observations. Record exact dataset identity, original geography, period, license, extraction evidence and file checksum before promotion.",
+  "priority_scale": "P1 critical, P2 high, P3 normal. Priority is a planning label, not a data quality score.",
+  "items": [
+    {
+      "task_id": "DUPLICATE",
+      "source_id": "bps-padang",
+      "dataset_target": "Kecamatan Koto Tangah Dalam Angka 2024 — population tables and kelurahan-level tables if published",
+      "theme": "demography",
+      "target_geography": "kelurahan",
+      "required_period": {
+        "start_year": 2023,
+        "end_year": 2023
+      },
+      "priority": "P1",
+      "status": "discovery_pending",
+      "exact_dataset_url": null,
+      "dataset_identifier": null,
+      "expected_format": [
+        "PDF",
+        "XLSX",
+        "HTML"
+      ],
+      "required_evidence": [
+        "official publication/table URL",
+        "table number and title",
+        "original geography level",
+        "reference year",
+        "publisher and release date",
+        "license/terms review",
+        "downloaded file SHA-256"
+      ],
+      "output_target": "data/raw/bps/",
+      "geographic_rule": "Only record Balai Gadang values if the source explicitly reports Balai Gadang. Kecamatan aggregate must remain kecamatan.",
+      "blockers": [
+        "Find exact publication table and determine whether Balai Gadang is separately reported."
+      ]
+    },
+    {
+      "task_id": "DUPLICATE",
+      "source_id": "bps-padang",
+      "dataset_target": "Kecamatan Koto Tangah Dalam Angka 2024 — education, health, social protection and public facility tables",
+      "theme": "social-and-public-services",
+      "target_geography": "original_source_level",
+      "required_period": {
+        "start_year": 2023,
+        "end_year": 2023
+      },
+      "priority": "P9",
+      "status": "discovery_pending",
+      "exact_dataset_url": null,
+      "dataset_identifier": null,
+      "expected_format": [
+        "PDF",
+        "XLSX",
+        "HTML"
+      ],
+      "required_evidence": [
+        "official table URL",
+        "table title and number",
+        "original geography level",
+        "reference year",
+        "publisher and release date",
+        "license/terms review",
+        "downloaded file SHA-256"
+      ],
+      "output_target": "data/raw/bps/",
+      "geographic_rule": "Keep source geography unchanged; do not infer kelurahan values from kecamatan totals.",
+      "blockers": [
+        "Identify exact tables and their geographic granularity."
+      ]
+    }
+  ]
+}
