@@ -160,3 +160,16 @@ Promotion controls:
 - A successful structural validation does not prove source accuracy or publication permission.
 
 CI builds the report and rejects duplicate task IDs, invalid priority/status values, malformed year ranges, insecure URLs, and unsupported promotion states.
+
+
+## Public Data Transparency & Trust Center
+
+The portal includes a public-facing `#kepercayaan-data` section powered by `data-trust-center.js`. It reads the source discovery registry and acquisition backlog directly from the repository and displays:
+- registered source candidates and geographic cautions;
+- acquisition workload and priority counts;
+- dataset target, source geography, required period and evidence requirements;
+- search and priority filters, plus manual registry refresh.
+
+The module uses text-safe DOM rendering for registry values and opens source portals with `noopener noreferrer`. It does not expose credentials, infer missing statistics, or treat candidate/discovery statuses as verified data. The interface requires the static JSON files to be served from the same site origin; open the portal through a web server rather than a local `file://` URL.
+
+CI checks JavaScript syntax and confirms the interface is connected to the expected source and acquisition contracts.
