@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "balai-gadang-rw-rt-source-comparison",
+  "title": "Struktur RW dan RT Kelurahan Balai Gadang — perbandingan portal pemerintah",
+  "geography": {
+    "province": "Sumatera Barat",
+    "city": "Kota Padang",
+    "district": "Koto Tangah",
+    "village": "Balai Gadang",
+    "administrative_code": "1371111001"
+  },
+  "observation_date": "2026-12-14",
+  "status": "provisional_requires_official_reconciliation",
+  "sources": [
+    {
+      "source_id": "dlh-padang-rancak",
+      "publisher": "Dinas Lingkungan Hidup Kota Padang — Padang Rancak Award",
+      "url": "https://dlh.padang.go.id/lomba.dlh.padang.go.id/index.php/Statistik/getRW/1371111001",
+      "source_snapshot": "Indexed page states 14 RW and 59 registered RT; detailed RW counts transcribed below.",
+      "source_update_date": null,
+      "verification": "secondary_portal_snapshot_pending_confirmation"
+    },
+    {
+      "source_id": "dasawisma-padang",
+      "publisher": "TP-PKK Kota Padang — Sistem Pendataan Dasawisma",
+      "url": "https://dasawisma.padang.go.id/kelurahan/92",
+      "source_snapshot": "Indexed page lists 5 RW and 25 RT; household and resident counters show zero.",
+      "source_update_date": null,
+      "verification": "portal_snapshot_conflicts_with_DLH"
+    }
+  ],
+  "dlh_rw_summary": [
+    {
+      "rw": 1,
+      "rt_registered": 3,
+      "rt_total": 3,
+      "progress_percent": 100
+    },
+    {
+      "rw": 2,
+      "rt_registered": 4,
+      "rt_total": 4,
+      "progress_percent": 100
+    },
+    {
+      "rw": 3,
+      "rt_registered": 3,
+      "rt_total": 3,
+      "progress_percent": 100
+    },
+    {
+      "rw": 4,
+      "rt_registered": 4,
+      "rt_total": 4,
+      "progress_percent": 100
+    },
+    {
+      "rw": 5,
+      "rt_registered": 4,
+      "rt_total": 4,
+      "progress_percent": 100
+    },
+    {
+      "rw": 6,
+      "rt_registered": 5,
+      "rt_total": 5,
+      "progress_percent": 100
+    },
+    {
+      "rw": 7,
+      "rt_registered": 5,
+      "rt_total": 5,
+      "progress_percent": 100
+    },
+    {
+      "rw": 8,
+      "rt_registered": 6,
+      "rt_total": 6,
+      "progress_percent": 100
+    },
+    {
+      "rw": 9,
+      "rt_registered": 6,
+      "rt_total": 6,
+      "progress_percent": 100
+    },
+    {
+      "rw": 10,
+      "rt_registered": 3,
+      "rt_total": 3,
+      "progress_percent": 100
+    },
+    {
+      "rw": 11,
+      "rt_registered": 4,
+      "rt_total": 4,
+      "progress_percent": 100
+    },
+    {
+      "rw": 12,
+      "rt_registered": 4,
+      "rt_total": 4,
+      "progress_percent": 100
+    },
+    {
+      "rw": 13,
+      "rt_registered": 4,
+      "rt_total": 4,
+      "progress_percent": 100
+    },
+    {
+      "rw": 14,
+      "rt_registered": 4,
+      "rt_total": 4,
+      "progress_percent": 100
+    }
+  ],
+  "totals": {
+    "dlh_rw": 14,
+    "dlh_rt_registered": 59,
+    "dlh_rt_total": 59,
+    "dasawisma_rw": 5,
+    "dasawisma_rt": 25
+  },
+  "reconciliation": {
+    "discrepancy_rw": 9,
+    "discrepancy_rt": 34,
+    "decision": "Do not merge the two structures or publish a definitive administrative count until the Kelurahan/Kecamatan confirms the current official RW/RT register.",
+    "caveats": [
+      "DLH portal reports registration/completion in the Padang Rancak Award system; this may be an operational registry rather than the legal administrative master.",
+      "Dasawisma portal may represent coverage of the PKK data-entry system rather than the complete administrative RT/RW structure.",
+      "Observation date is the date this source snapshot was reviewed; source data update date is not exposed.",
+      "No household or resident counts have been imported from these portals."
+    ]
+  }
+}
