@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0",
+  "manifest_id": "balai-gadang-dataset-evidence-manifest",
+  "policy": "Empty means no dataset has yet been formally registered. Each record represents a specific acquired file and must retain source identity, original geography, period, license review, extraction timestamp, and SHA-256. Hashes establish file identity, not source truth.",
+  "datasets": []
+}
