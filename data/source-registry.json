@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "registry_id": "balai-gadang-official-source-registry",
+  "last_reviewed": "2026-12-14",
+  "policy": "Entries are discovery candidates, not proof that a dataset exists at kelurahan/RW/RT level or is downloadable. Every dataset must be separately identified, acquired, cited, licensed, and verified.",
+  "sources": [
+    {
+      "source_id": "bps-padang",
+      "publisher": "Badan Pusat Statistik Kota Padang",
+      "source_class": "official-statistical",
+      "portal_url": "https://padangkota.bps.go.id/id",
+      "discovery_url": "https://padangkota.bps.go.id/id",
+      "themes": [
+        "demography",
+        "economy",
+        "social",
+        "public-services"
+      ],
+      "expected_products": [
+        "Kota Padang Dalam Angka",
+        "Kecamatan Koto Tangah Dalam Angka",
+        "tabel statistik",
+        "Berita Resmi Statistik"
+      ],
+      "geographic_caution": "Publikasi kecamatan/kota tidak otomatis menyediakan angka Kelurahan Balai Gadang, RW, atau RT. Catat unit analisis asli pada setiap observasi.",
+      "access_mode": "manual-download-or-official-webapi",
+      "status": "candidate",
+      "last_dataset_verified": null,
+      "license_review": "required",
+      "api_credentials_required": "may_require_registration_or_key"
+    },
+    {
+      "source_id": "geoportal-padang",
+      "publisher": "Pemerintah Kota Padang - Geoportal",
+      "source_class": "official-geospatial",
+      "portal_url": "https://geoportal.padang.go.id/",
+      "discovery_url": "https://geoportal.padang.go.id/",
+      "themes": [
+        "administrative-boundaries",
+        "infrastructure",
+        "public-facilities",
+        "land-use"
+      ],
+      "expected_products": [
+        "metadata katalog geospasial",
+        "layer layanan peta",
+        "dokumen sumber dan lisensi"
+      ],
+      "geographic_caution": "Periksa penerbit layer, tanggal berlaku, skala, CRS, lisensi, serta level administrasi. Keberadaan geoportal tidak menjamin setiap layer tersedia untuk Balai Gadang.",
+      "access_mode": "catalog-review-and-service-inspection",
+      "status": "candidate",
+      "last_dataset_verified": null,
+      "license_review": "required",
+      "api_credentials_required": "unknown"
+    },
+    {
+      "source_id": "bnpb-data-portal",
+      "publisher": "Badan Nasional Penanggulangan Bencana",
+      "source_class": "official-disaster-data",
+      "portal_url": "https://data.bnpb.go.id/",
+      "discovery_url": "https://data.bnpb.go.id/",
+      "themes": [
+        "disaster-events",
+        "hazard",
+        "risk",
+        "response"
+      ],
+      "expected_products": [
+        "dataset bencana",
+        "CSV/XLSX",
+        "WMS/WFS/WCS",
+        "CKAN API"
+      ],
+      "geographic_caution": "Periksa cakupan spasial, periode, definisi kejadian, pembaruan, dan apakah data dapat dipertanggungjawabkan sampai tingkat kelurahan.",
+      "access_mode": "portal-download-or-ckan-api",
+      "api_endpoint": "https://data.bnpb.go.id/api/3/action/package_search",
+      "status": "candidate",
+      "last_dataset_verified": null,
+      "license_review": "required",
+      "api_credentials_required": "check-dataset-terms"
+    },
+    {
+      "source_id": "inarisk-padang",
+      "publisher": "BNPB - InaRISK",
+      "source_class": "official-disaster-risk",
+      "portal_url": "https://inarisk.bnpb.go.id/v4/web-gis/dashboard-kota-padang",
+      "discovery_url": "https://inarisk.bnpb.go.id/v4/web-gis/dashboard-kota-padang",
+      "themes": [
+        "hazard",
+        "risk",
+        "exposure",
+        "disaster-resilience"
+      ],
+      "expected_products": [
+        "peta bahaya",
+        "peta risiko",
+        "layer fasilitas terpapar",
+        "metadata metodologi"
+      ],
+      "geographic_caution": "Dashboard Kota Padang tidak otomatis mewakili estimasi spesifik Balai Gadang. Jangan melakukan downscaling tanpa data, metode, dan validasi.",
+      "access_mode": "dashboard-review-and-official-layer-request",
+      "status": "candidate",
+      "last_dataset_verified": null,
+      "license_review": "required",
+      "api_credentials_required": "unknown"
+    }
+  ]
+}
