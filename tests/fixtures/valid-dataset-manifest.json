@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "manifest_id": "fixture-valid",
+  "datasets": [
+    {
+      "dataset_id": "fixture-bps-2024",
+      "title": "Synthetic test dataset — not official data",
+      "source_id": "bps-padang",
+      "source_url": "https://padangkota.bps.go.id/id",
+      "source_geography": "city",
+      "reference_period": {
+        "start_year": 2024,
+        "end_year": 2024
+      },
+      "file_path": "tests/fixtures/sample.csv",
+      "file_format": "CSV",
+      "extracted_at": "2026-12-14T00:00:00Z",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "license_review": "passed",
+      "verification_status": "verified",
+      "verified_at": "2026-12-14",
+      "reviewed_by": "CI fixture",
+      "source_evidence": "Synthetic fixture only; not an actual source record."
+    }
+  ]
+}
