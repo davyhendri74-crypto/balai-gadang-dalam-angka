@@ -103,6 +103,56 @@
       "last_dataset_verified": null,
       "license_review": "required",
       "api_credentials_required": "unknown"
+    },
+    {
+      "source_id": "dlh-padang-rancak",
+      "publisher": "Dinas Lingkungan Hidup Kota Padang — Padang Rancak Award",
+      "source_class": "official-local-government-operational-registry",
+      "portal_url": "https://lomba.dlh.padang.go.id/",
+      "discovery_url": "https://dlh.padang.go.id/lomba.dlh.padang.go.id/index.php/Statistik/getRW/1371111001",
+      "themes": [
+        "administrative-structure",
+        "neighborhood-rt-rw",
+        "environmental-assessment"
+      ],
+      "expected_products": [
+        "Daftar RW dan RT Kelurahan Balai Gadang",
+        "Status pendaftaran RT",
+        "Data persil dan penilaian RT jika dipublikasikan"
+      ],
+      "geographic_caution": "Angka 14 RW dan 59 RT merupakan snapshot portal Padang Rancak Award; konfirmasi ke Kelurahan/Kecamatan diperlukan sebelum dianggap master administrasi. Status pendaftaran operasional tidak otomatis menjadi dasar legal batas wilayah.",
+      "access_mode": "public-web-dashboard-manual-review",
+      "status": "candidate",
+      "last_dataset_verified": null,
+      "license_review": "required",
+      "api_credentials_required": "unknown"
+    },
+    {
+      "source_id": "dasawisma-padang",
+      "publisher": "Tim Penggerak PKK Kota Padang — Sistem Pendataan Dasawisma",
+      "source_class": "official-community-family-administration",
+      "portal_url": "https://dasawisma.padang.go.id/",
+      "discovery_url": "https://dasawisma.padang.go.id/kelurahan/92",
+      "themes": [
+        "family-demography",
+        "households",
+        "health",
+        "education",
+        "sanitation",
+        "community-economy",
+        "rw-rt-structure"
+      ],
+      "expected_products": [
+        "Profil Dasawisma Kelurahan Balai Gadang",
+        "Rekap keluarga dan rumah per RW/RT",
+        "Indikator demografi, kesehatan, ekonomi, sanitasi"
+      ],
+      "geographic_caution": "Halaman Balai Gadang yang terindeks menampilkan 5 RW/25 RT dan angka keluarga/warga nol, berbeda dengan DLH. Angka nol tidak berarti populasi sebenarnya nol; struktur perlu rekonsiliasi dan kelengkapan input perlu dikonfirmasi.",
+      "access_mode": "public-web-dashboard-manual-review",
+      "status": "candidate",
+      "last_dataset_verified": null,
+      "license_review": "required",
+      "api_credentials_required": "unknown"
     }
   ]
 }
