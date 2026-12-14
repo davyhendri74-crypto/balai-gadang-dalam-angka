@@ -137,3 +137,9 @@ jobs:
           else
             echo "Acquisition backlog rejects duplicate IDs and invalid priority"
           fi
+
+      - name: Check Data Trust Center module syntax
+        run: node --check data-trust-center.js
+      - name: Verify Data Trust Center source contracts
+        run: |
+          node -e "const fs=require('node:fs'); const h=fs.readFileSync('index.html','utf8'); const m=fs.readFileSync('data-trust-center.js','utf8'); const s=JSON.parse(fs.readFileSync('data/source-registry.json','utf8')); const b=JSON.parse(fs.readFileSync('data/acquisition-backlog.json','utf8')); if(!h.includes('id=\"kepercayaan-data\"') || !h.includes('src=\"data-trust-center.js\"') || !m.includes('data/source-registry.json') || !m.includes('data/acquisition-backlog.json') || s.sources.length!==4 || b.items.length!==8) process.exit(1); console.log('Trust Center integration contracts passed')"
