@@ -133,3 +133,30 @@ Sumber awal yang dicatat:
 - InaRISK Dashboard Kota Padang: https://inarisk.bnpb.go.id/v4/web-gis/dashboard-kota-padang
 
 **Prinsip cakupan:** data tingkat kota/kecamatan tidak boleh dipresentasikan sebagai data kelurahan/RW/RT. Data risiko atau raster tingkat kota tidak boleh di-downscale ke Balai Gadang tanpa metode, data pendukung, dan validasi yang dapat diaudit.
+
+
+## Data Acquisition Intelligence
+
+The official-source registry is complemented by `data/acquisition-backlog.json`, a controlled work queue for locating and acquiring individual datasets. Each task specifies its source candidate, target theme, required period, original geographic level, priority, expected format, required evidence, output location, and geographic safeguards.
+
+Generate the priority report:
+
+```bash
+node scripts/build-acquisition-priorities.mjs data/acquisition-backlog.json data/acquisition-report
+```
+
+Outputs:
+- `acquisition-priorities.json` — machine-readable task ledger and status counts.
+- `acquisition-priorities.md` — ranked operational work list.
+
+Initial tasks cover BPS population and social tables, city-level economic context, authoritative administrative boundaries, public facilities, BNPB disaster events, InaRISK hazard/risk layers, and land-cover baselines. They are deliberately marked `discovery_pending`; these entries are not claims that files have been found, downloaded, or verified.
+
+Promotion controls:
+- `dataset_identified` requires an exact dataset URL or identifier.
+- `acquired` should include the downloaded file checksum.
+- `verified` requires an extraction date, passed license review, and file SHA-256, in addition to a human-reviewed source.
+- Preserve original geographic granularity. City or kecamatan values must not be relabeled as Balai Gadang.
+- Keep raw files immutable; transform into curated datasets with reproducible scripts and retained provenance.
+- A successful structural validation does not prove source accuracy or publication permission.
+
+CI builds the report and rejects duplicate task IDs, invalid priority/status values, malformed year ranges, insecure URLs, and unsupported promotion states.
