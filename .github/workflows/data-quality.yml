@@ -100,6 +100,19 @@ jobs:
             echo "Spatial catalog blocks unverified and sensitive public layers"
           fi
 
+      - name: Check source registry validator syntax
+        run: node --check scripts/validate-source-registry.mjs
+      - name: Validate official source registry
+        run: node scripts/validate-source-registry.mjs data/source-registry.json
+      - name: Reject invalid source registry
+        run: |
+          if node scripts/validate-source-registry.mjs tests/fixtures/invalid-source-registry.json; then
+            echo "Expected invalid source registry to fail"
+            exit 1
+          else
+            echo "Source registry rejects invalid dates, insecure URLs, and unsubstantiated verified status"
+          fi
+
       - name: Retain observatory report
         uses: actions/upload-artifact@v4
         with:
