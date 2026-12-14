@@ -58,7 +58,11 @@ footer{background:#103e32;color:#d9e9e0;padding:25px 0;font-size:11px}.foot{disp
 .portal-shortcuts a{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:var(--ink);box-shadow:0 3px 14px #1232}
 .portal-shortcuts a span{font-size:24px}.portal-shortcuts a strong{font-size:14px;color:var(--green)}.portal-shortcuts a small{font-size:11px;color:var(--muted);line-height:1.5}
 @media(max-width:620px){.portal-shortcuts{grid-template-columns:1fr;gap:9px}.portal-shortcuts a{display:grid;grid-template-columns:38px 1fr;align-items:center;padding:12px}.portal-shortcuts a span{grid-row:span 2}.portal-shortcuts a small{grid-column:2}}
-</style></head>
+</style>
+<style>
+.trust-metric{min-width:140px}.trust-source{min-width:230px}.trust-source-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.trust-source h3{margin:0;font-size:16px}.trust-tag{display:inline-block;border:1px solid #d8e2dc;border-radius:999px;padding:3px 9px;font-size:11px;color:#365c4a;background:#f2f7f3;white-space:nowrap}.trust-meta{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:0}#trust-search,#trust-priority{border:1px solid #d7e0da;border-radius:9px;padding:10px;background:#fff;color:inherit}
+</style>
+</head>
 <body>
 <div class="top"><b>PORTAL DATA KELURAHAN</b><span>Kecamatan Koto Tangah · Kota Padang · Sumatera Barat</span></div>
 <header><div class="wrap">
@@ -68,7 +72,7 @@ footer{background:#103e32;color:#d9e9e0;padding:25px 0;font-size:11px}.foot{disp
 <div class="meta"><span class="chip">◉ Data wilayah</span><span class="chip">▦ Statistik tahunan</span><span class="chip">⌖ Peta digital</span></div>
 </div></header>
 <nav aria-label="Navigasi utama"><div class="wrap navin">
-<a class="active" href="#ringkasan">Statistik & Data</a><a href="#peta">Peta & Lingkungan</a><a href="#umkm">Ekonomi & Potensi</a><a href="#layanan-publik">Profil & Layanan</a><a href="#berita">Informasi Publik</a><a href="#admin">Pengelolaan Data</a>
+<a class="active" href="#ringkasan">Statistik & Data</a><a href="#peta">Peta & Lingkungan</a><a href="#umkm">Ekonomi & Potensi</a><a href="#layanan-publik">Profil & Layanan</a><a href="#berita">Informasi Publik</a><a href="#kepercayaan-data">Transparansi Data</a><a href="#admin">Pengelolaan Data</a>
 </div></nav>
 <main class="wrap">
 <div class="section-head" id="ringkasan"><div><h2>Ringkasan Wilayah</h2><div class="sub">Indikator utama Kelurahan Balai Gadang</div></div><select class="year" id="year"><option value="2026">Tahun 2026</option><option value="2025">Tahun 2025</option><option value="2024">Tahun 2024</option><option value="2023">Tahun 2023</option></select></div>
@@ -248,6 +252,17 @@ footer{background:#103e32;color:#d9e9e0;padding:25px 0;font-size:11px}.foot{disp
 <div class="note" style="margin-top:14px">Informasi hanya ditampilkan setelah dipublikasikan oleh pengelola. Perhatikan tanggal kegiatan dan masa berlaku pengumuman.</div>
 </section>
 <section id="umkm"><div class="section-head"><div><h2>Direktori UMKM Balai Gadang</h2><div class="sub">Usaha lokal, produk unggulan, dan informasi kontak yang telah disetujui untuk publikasi</div></div></div><div class="note" style="margin-bottom:14px">Profil usaha ditampilkan setelah diverifikasi. Informasi pemilik dan kontak hanya ditampilkan jika pemilik usaha menyetujui publikasinya.</div><div id="bg-umkm-list" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"><div class="placeholder">Memuat direktori UMKM…</div></div></section>
+<section id="kepercayaan-data">
+<div class="section-head"><div><h2>Pusat Transparansi & Kepercayaan Data</h2><div class="sub">Jejak sumber, prioritas akuisisi, dan status bukti statistik Balai Gadang</div></div><button class="btn secondary" id="trust-reload" type="button">Muat ulang registri</button></div>
+<div class="note" style="margin-bottom:14px">Pusat ini membaca registri sumber dan backlog akuisisi yang tersimpan di repositori. Status kandidat atau discovery_pending bukan bukti bahwa dataset sudah diunduh, diverifikasi, atau layak dipublikasikan.</div>
+<div class="grid" id="trust-totals" aria-live="polite"><div class="placeholder">Memuat ringkasan…</div></div>
+<div class="section-head"><div><h3>Registri sumber resmi</h3><div class="sub">Portal kandidat dan batas cakupan geografis</div></div></div>
+<div class="grid" id="trust-sources"><div class="placeholder">Memuat sumber…</div></div>
+<div class="section-head"><div><h3>Prioritas akuisisi dataset</h3><div class="sub">Pekerjaan yang harus diselesaikan sebelum indikator dipublikasikan</div></div></div>
+<div class="toolbar" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><input id="trust-search" type="search" placeholder="Cari dataset, sumber, tema, wilayah…" aria-label="Cari pekerjaan akuisisi" style="flex:1;min-width:220px"><select id="trust-priority" aria-label="Filter prioritas"><option value="all">Semua prioritas</option><option value="P1">P1 — Kritis</option><option value="P2">P2 — Tinggi</option><option value="P3">P3 — Normal</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Prioritas</th><th>Dataset yang dicari</th><th>Level wilayah</th><th>Periode</th><th>Status</th><th>Bukti wajib</th></tr></thead><tbody id="trust-tasks"><tr><td colspan="6" class="muted">Memuat daftar akuisisi…</td></tr></tbody></table></div>
+<p class="sub" id="trust-status" role="status" aria-live="polite">Menyiapkan pusat transparansi…</p>
+</section>
 <section id="admin"><div class="section-head"><div><h2>Admin Panel Kelurahan</h2><div class="sub">Pengelolaan berita dan direktori UMKM untuk petugas yang memiliki akun dan hak akses</div></div></div><div class="note" style="margin-bottom:14px">Panel ini hanya untuk staf terdaftar. Hak akses diperiksa dari profil peran di Supabase; jangan membagikan kata sandi kepada pihak lain.</div><div id="bg-admin-app" class="two"><div class="placeholder">Memuat panel pengelola…</div></div></section>
 <section id="fasilitas"><div class="section-head"><div><h2>Fasilitas & Infrastruktur</h2><div class="sub">Pendidikan, kesehatan, ibadah, jalan, dan layanan publik</div></div></div><div class="tablewrap"><table><thead><tr><th>Kategori</th><th>Jumlah</th><th>Periode</th><th>Status</th></tr></thead><tbody id="facility-body"><tr><td colspan="4" class="muted">Data fasilitas belum tersedia.</td></tr></tbody></table></div></section>
 <section id="lingkungan"><div class="section-head"><div><h2>Lingkungan & Karbon</h2><div class="sub">Terhubung dengan Balai Gadang Carbon — Landscape Carbon Management System</div></div></div><div class="grid"><div class="card"><div class="metric-label">Tutupan pohon</div><div class="metric" id="tree-cover">—</div><div class="metric-note">hektare</div></div><div class="card"><div class="metric-label">Area agroforestri</div><div class="metric" id="agroforestry">—</div><div class="metric-note">hektare</div></div><div class="card"><div class="metric-label">Stok karbon</div><div class="metric" id="carbon">—</div><div class="metric-note">tCO₂e · bila tersedia</div></div><div class="card"><div class="metric-label">Petak pemantauan</div><div class="metric" id="plots">—</div><div class="metric-note">PSP / cluster inventory</div></div></div><div class="note" style="margin-top:13px">Data lingkungan ditampilkan berdasarkan hasil pemetaan dan pemantauan yang memiliki sumber, tanggal pengukuran, serta status verifikasi. Integrasi tidak mengubah atau menghapus modul pada aplikasi Android Balai Gadang Carbon.</div></section>
@@ -361,6 +376,7 @@ updateActiveNav();
 <script src="umkm-module.js"></script>
 <script src="dashboard-statistik.js"></script>
 <script src="admin-module.js?v=rw-map-3"></script>
+<script src="data-trust-center.js"></script>
  
 <style>
 main.portal-pages > * { display:none !important; }
