@@ -158,3 +158,11 @@ jobs:
           else
             echo "Dataset evidence validator rejects unknown sources, unsafe paths, invalid hashes and unsubstantiated verification"
           fi
+
+      - name: Validate RT RW source comparison data
+        run: |
+          node -e "const d=JSON.parse(require('node:fs').readFileSync('data/rt-rw-source-comparison.json','utf8')); const sum=d.dlh_rw_summary.reduce((a,x)=>a+x.rt_registered,0); if(d.dlh_rw_summary.length!==14 || sum!==59 || d.totals.dasawisma_rw!==5 || d.totals.dasawisma_rt!==25 || d.status!=='provisional_requires_official_reconciliation') process.exit(1); console.log('RT RW source comparison assertions passed')"
+      - name: Check RT RW dashboard module
+        run: |
+          node --check rt-rw-intelligence.js
+          node -e "const h=require('node:fs').readFileSync('index.html','utf8'); if(!h.includes('id="rt-rw-intelligence"') || !h.includes('src="rt-rw-intelligence.js"')) process.exit(1); console.log('RT RW dashboard integration contract passed')"
