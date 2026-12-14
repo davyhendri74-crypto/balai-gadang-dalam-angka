@@ -16,7 +16,7 @@ if (manifest.schema_version !== '1.0' || !manifest.manifest_id || !Array.isArray
 const sources = new Set((registry.sources || []).map((source) => source.source_id));
 const ids = new Set();
 const sha = /^[a-f0-9]{64}$/i;
-const iso = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$/;
+const iso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/;
 for (const [index, item] of (manifest.datasets || []).entries()) {
   const at = `datasets[${index}]`;
   if (!item || typeof item !== 'object' || Array.isArray(item)) { fail(`${at} must be an object`); continue; }
