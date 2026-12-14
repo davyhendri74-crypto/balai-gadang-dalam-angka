@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "registry_id": "negative-fixture",
+  "last_reviewed": "2026-02-30",
+  "sources": [
+    {
+      "source_id": "bad-source",
+      "publisher": "Synthetic",
+      "source_class": "test",
+      "portal_url": "http://example.org",
+      "discovery_url": "https://example.org",
+      "themes": [
+        "test"
+      ],
+      "expected_products": [
+        "fixture"
+      ],
+      "geographic_caution": "Not real data.",
+      "access_mode": "test",
+      "status": "verified",
+      "last_dataset_verified": null,
+      "license_review": "required"
+    }
+  ]
+}
