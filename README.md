@@ -173,3 +173,18 @@ The portal includes a public-facing `#kepercayaan-data` section powered by `data
 The module uses text-safe DOM rendering for registry values and opens source portals with `noopener noreferrer`. It does not expose credentials, infer missing statistics, or treat candidate/discovery statuses as verified data. The interface requires the static JSON files to be served from the same site origin; open the portal through a web server rather than a local `file://` URL.
 
 CI checks JavaScript syntax and confirms the interface is connected to the expected source and acquisition contracts.
+
+
+## Dataset Evidence Manifest — file-level chain of custody
+
+data/dataset-evidence-manifest.json is the canonical inventory of acquired source files. It intentionally starts with an empty datasets array: no real dataset is claimed until a specific file has been acquired and registered.
+
+Validate it against the official-source registry:
+
+```bash
+node scripts/validate-dataset-manifest.mjs data/dataset-evidence-manifest.json data/source-registry.json
+```
+
+Each registered file must carry a stable dataset ID, exact title and HTTPS source URL, known source ID, original geographic granularity, reference period, repository-relative file path, format, UTC extraction timestamp, SHA-256, license-review status, and acquisition/verification state. A record promoted to verified additionally requires verification date, reviewer, source evidence, and a passed license review. Unsafe paths, unknown sources, duplicate IDs, malformed hashes and unsupported statuses are rejected.
+
+CI includes a synthetic positive fixture and a deliberately invalid negative fixture. The synthetic fixture is test-only and is not an official dataset. SHA-256 confirms file identity/integrity after acquisition; it does not establish the truth of a statistic, authority of a publisher, or permission to republish. Preserve raw files and never silently overwrite an acquired source.
