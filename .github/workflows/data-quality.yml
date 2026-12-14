@@ -122,3 +122,18 @@ jobs:
             artifacts/spatial-readiness/
           if-no-files-found: error
           retention-days: 30
+
+      - name: Check acquisition priority builder syntax
+        run: node --check scripts/build-acquisition-priorities.mjs
+      - name: Build acquisition priority report
+        run: |
+          node scripts/build-acquisition-priorities.mjs data/acquisition-backlog.json artifacts/acquisition
+          node -e "const r=require('./artifacts/acquisition/acquisition-priorities.json'); if(r.totals.items!==8 || r.totals.by_priority.P1!==5 || r.totals.by_status.discovery_pending!==8) process.exit(1); console.log('Acquisition priority assertions passed')"
+      - name: Reject invalid acquisition backlog
+        run: |
+          if node scripts/build-acquisition-priorities.mjs tests/fixtures/invalid-acquisition-backlog.json artifacts/acquisition-invalid; then
+            echo "Expected invalid acquisition backlog to fail"
+            exit 1
+          else
+            echo "Acquisition backlog rejects duplicate IDs and invalid priority"
+          fi
