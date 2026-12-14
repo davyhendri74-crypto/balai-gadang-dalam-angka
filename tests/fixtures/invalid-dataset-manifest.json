@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "manifest_id": "fixture-invalid",
+  "datasets": [
+    {
+      "dataset_id": "bad",
+      "title": "Bad fixture",
+      "source_id": "unknown-source",
+      "source_url": "http://example.com",
+      "source_geography": "unknown",
+      "reference_period": {
+        "start_year": 2025,
+        "end_year": 2024
+      },
+      "file_path": "../private.csv",
+      "file_format": "CSV",
+      "extracted_at": "yesterday",
+      "sha256": "nope",
+      "license_review": "required",
+      "verification_status": "verified"
+    }
+  ]
+}
