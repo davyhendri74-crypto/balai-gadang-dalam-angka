@@ -143,3 +143,18 @@ jobs:
       - name: Verify Data Trust Center source contracts
         run: |
           node -e "const fs=require('node:fs'); const h=fs.readFileSync('index.html','utf8'); const m=fs.readFileSync('data-trust-center.js','utf8'); const s=JSON.parse(fs.readFileSync('data/source-registry.json','utf8')); const b=JSON.parse(fs.readFileSync('data/acquisition-backlog.json','utf8')); if(!h.includes('id=\"kepercayaan-data\"') || !h.includes('src=\"data-trust-center.js\"') || !m.includes('data/source-registry.json') || !m.includes('data/acquisition-backlog.json') || s.sources.length!==4 || b.items.length!==8) process.exit(1); console.log('Trust Center integration contracts passed')"
+
+      - name: Check dataset evidence validator syntax
+        run: node --check scripts/validate-dataset-manifest.mjs
+      - name: Validate empty production dataset manifest
+        run: node scripts/validate-dataset-manifest.mjs data/dataset-evidence-manifest.json data/source-registry.json
+      - name: Accept synthetic evidence manifest fixture
+        run: node scripts/validate-dataset-manifest.mjs tests/fixtures/valid-dataset-manifest.json data/source-registry.json
+      - name: Reject incomplete or unsafe evidence manifest
+        run: |
+          if node scripts/validate-dataset-manifest.mjs tests/fixtures/invalid-dataset-manifest.json data/source-registry.json; then
+            echo "Expected invalid dataset evidence manifest to fail"
+            exit 1
+          else
+            echo "Dataset evidence validator rejects unknown sources, unsafe paths, invalid hashes and unsubstantiated verification"
+          fi
