@@ -188,3 +188,16 @@ node scripts/validate-dataset-manifest.mjs data/dataset-evidence-manifest.json d
 Each registered file must carry a stable dataset ID, exact title and HTTPS source URL, known source ID, original geographic granularity, reference period, repository-relative file path, format, UTC extraction timestamp, SHA-256, license-review status, and acquisition/verification state. A record promoted to verified additionally requires verification date, reviewer, source evidence, and a passed license review. Unsafe paths, unknown sources, duplicate IDs, malformed hashes and unsupported statuses are rejected.
 
 CI includes a synthetic positive fixture and a deliberately invalid negative fixture. The synthetic fixture is test-only and is not an official dataset. SHA-256 confirms file identity/integrity after acquisition; it does not establish the truth of a statistic, authority of a publisher, or permission to republish. Preserve raw files and never silently overwrite an acquired source.
+
+
+## RT/RW Source Reconciliation — Balai Gadang
+
+The portal now includes a provisional comparison panel backed by `data/rt-rw-source-comparison.json` and `rt-rw-intelligence.js`.
+
+Two public local-government systems have been identified:
+- DLH Padang Rancak Award: its Balai Gadang page lists 14 RW and 59 registered RT, with RW-level RT counts of 3, 4, 3, 4, 4, 5, 5, 6, 6, 3, 4, 4, 4, 4.
+- TP-PKK Dasawisma: its indexed Balai Gadang profile lists 5 RW and 25 RT; household and resident counters are zero in that snapshot.
+
+These figures conflict. The dashboard therefore displays both sources, labels the DLH row counts as provisional, and explicitly warns that the operational Padang Rancak registration and Dasawisma data-entry coverage may not be the legal administrative master. The observation date is the date the snapshot was reviewed, not a source publication/update date. No household or population totals are imported from these pages.
+
+Before treating the structure as authoritative, request a signed/current RT-RW register from Kelurahan Balai Gadang or Kecamatan Koto Tangah and reconcile each RW/RT identifier. Do not publish household-level or personally identifying information. CI checks the 14/59 and 5/25 source snapshot arithmetic and the frontend module contract.
