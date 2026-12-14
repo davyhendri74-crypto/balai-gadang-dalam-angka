@@ -112,3 +112,24 @@ node scripts/build-spatial-readiness.mjs data/spatial-layer-catalog.json data/sp
 Laporan JSON dan Markdown memisahkan layer planned, registered, available, verified, dan publication-ready. Persentase readiness hanya mengukur pemenuhan syarat publikasi pada katalog, bukan persentase wilayah yang telah dipetakan atau kualitas data lapangan. CI menguji katalog utama dan fixture negatif yang mencoba memublikasikan layer belum terverifikasi/sensitif.
 
 Gunakan laporan ini untuk mengarahkan akuisisi data resmi: batas administrasi, fasilitas publik, tutupan lahan, elevasi, hidrologi/risiko bencana, ekosistem-karbon, dan aksesibilitas. Sebelum menaikkan status layer, lampirkan file data, sidecar metadata, bukti penerbit, tanggal berlaku, lisensi, metode, serta hasil verifikasi. Jangan mengisi status `available` hanya untuk menaikkan skor.
+
+## Official Source Discovery Registry
+
+`data/source-registry.json` menginventarisasi portal sumber kandidat untuk statistik, geospasial, dan kebencanaan. Setiap entri mencatat penerbit, portal, tema, jenis produk yang perlu dicari, mode akses, batas cakupan geografis, serta status pemeriksaan.
+
+Validasi registry:
+
+```bash
+node scripts/validate-source-registry.mjs data/source-registry.json
+```
+
+Status `candidate` hanya berarti portal telah dimasukkan ke daftar penelusuran. Status `dataset-identified`, `acquired`, dan `verified` memerlukan tanggal pemeriksaan dataset. Status `verified` juga mensyaratkan peninjauan lisensi selesai. Validator tidak melakukan ping URL atau mengesahkan isi dataset.
+
+Sumber awal yang dicatat:
+
+- BPS Kota Padang: https://padangkota.bps.go.id/id
+- Geoportal Kota Padang: https://geoportal.padang.go.id/
+- Portal Satu Data Bencana BNPB: https://data.bnpb.go.id/
+- InaRISK Dashboard Kota Padang: https://inarisk.bnpb.go.id/v4/web-gis/dashboard-kota-padang
+
+**Prinsip cakupan:** data tingkat kota/kecamatan tidak boleh dipresentasikan sebagai data kelurahan/RW/RT. Data risiko atau raster tingkat kota tidak boleh di-downscale ke Balai Gadang tanpa metode, data pendukung, dan validasi yang dapat diaudit.
