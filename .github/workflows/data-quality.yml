@@ -168,6 +168,11 @@ jobs:
           node scripts/validate-cross-domain-integrity.mjs data/indicator-registry.json data/rt-rw-source-comparison.json
       - name: Validate RT RW evidence register
         run: node scripts/validate-rt-rw-evidence.mjs data/rt-rw-source-comparison.json data/rt-rw-official-evidence.json
+      - name: Validate RW development priority engine
+        run: |
+          node --check scripts/build-rw-development-priority.mjs
+          node scripts/build-rw-development-priority.mjs data/rw-priority-observations.csv artifacts/rw-priority/report.json data/development-priority-model.json
+          node -e "const r=require('./artifacts/rw-priority/report.json'); if(r.rw_count!==14 || r.ranking_published!==false || r.ranked_count!==0 || r.status!=='ranking_withheld_incomplete_or_noncomparable_data') process.exit(1); console.log('Priority engine correctly withholds ranking without verified observations')"
       - name: Check RT RW dashboard module
         run: |
           node --check rt-rw-intelligence.js
