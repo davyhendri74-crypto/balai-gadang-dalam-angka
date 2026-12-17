@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "balai-gadang-rt-rw-cross-source-evidence",
+  "title": "Bukti silang administratif RT/RW Kelurahan Balai Gadang",
+  "geography": {
+    "province": "Sumatera Barat",
+    "city": "Kota Padang",
+    "district": "Koto Tangah",
+    "village": "Balai Gadang",
+    "administrative_code": "1371111001"
+  },
+  "reviewed_on": "2026-12-17",
+  "status": "partial_evidence_not_a_complete_administrative_register",
+  "evidence": [
+    {
+      "source_id": "dlh-padang-rancak",
+      "publisher": "Dinas Lingkungan Hidup Kota Padang — Padang Rancak Award",
+      "url": "https://dlh.padang.go.id/lomba.dlh.padang.go.id/index.php/Statistik/getRW/1371111001",
+      "evidence": "Portal menyatakan 14 RW dan 59 RT terdaftar; tabel rinci memberi hitungan RT per RW.",
+      "coverage": "complete_portal_summary",
+      "interpretation": "Registrasi pada sistem Padang Rancak; bukan otomatis pengganti register administrasi kelurahan."
+    },
+    {
+      "source_id": "jdih-padang-sk-walikota-26-2020",
+      "publisher": "JDIH Kota Padang — Lampiran Keputusan Wali Kota Padang Nomor 26 Tahun 2020",
+      "url": "https://jdih.padang.go.id/peraturan/preview/4249#page=3",
+      "evidence": "Lampiran mencantumkan contoh alamat Balai Gadang dengan identitas RT/RW, antara lain RT 002/RW 012, RT 001/RW 007, RT 002/RW 003, RT 003/RW 002, dan RT 004/RW 002.",
+      "coverage": "partial_address_evidence",
+      "interpretation": "Membuktikan penggunaan kombinasi RT/RW tersebut dalam dokumen pemerintah tahun 2020; tidak menyajikan daftar lengkap atau total RT."
+    },
+    {
+      "source_id": "rp3kp-padang-academic-paper",
+      "publisher": "Pemerintah Kota Padang — Naskah Akademik RP3KP Kota Padang",
+      "url": "https://jdih.padang.go.id/po-content/uploads/NASKAH_AKADEMIK_RP3KP_PADANG_OKE.pdf#page=57",
+      "evidence": "Tabel kawasan permukiman mencantumkan Balai Gadang, antara lain RT003-RW010 dan RT003-RW012.",
+      "coverage": "partial_area_evidence",
+      "interpretation": "Bukti silang tambahan untuk kombinasi RT/RW yang tercatat dalam konteks kawasan permukiman; bukan daftar administrasi lengkap."
+    },
+    {
+      "source_id": "uinib-research-table-1-2",
+      "publisher": "Repository UIN Imam Bonjol — dokumen penelitian, Tabel 1.2 Data Jumlah RT/RW Kelurahan Balai Gadang",
+      "url": "https://repository.uinib.ac.id/24907/3/Ikhsan%20Nur%20Hidayat%202113030022%20BAB%20III.pdf",
+      "evidence": "Tabel menyajikan rincian 14 RW dengan jumlah total 58 RT; berbeda satu RT dari portal DLH pada RW XI.",
+      "coverage": "complete_secondary_table",
+      "interpretation": "Dokumen penelitian yang mengutip Kantor Kelurahan; tanggal register yang menjadi dasar tabel belum dapat dipastikan."
+    },
+    {
+      "source_id": "bps-koto-tangah-2024",
+      "publisher": "BPS Kota Padang — Kecamatan Koto Tangah Dalam Angka 2024",
+      "url": "https://padangkota.bps.go.id/",
+      "evidence": "Catatan terdahulu dari tabel BPS menyebut 14 RW dan 56 RT untuk tahun 2023.",
+      "coverage": "historical_aggregate",
+      "interpretation": "Agregat historis; belum menjadi rincian RT per RW."
+    }
+  ],
+  "current_working_position": {
+    "rw_count": 14,
+    "dlh_registered_rt": 59,
+    "uin_research_table_rt": 58,
+    "bps_2023_rt": 56,
+    "unresolved_item": "RW XI tercatat 4 RT pada portal DLH dan 3 RT pada tabel penelitian UIN.",
+    "publication_rule": "Tampilkan sumber dan periode secara berdampingan. Jangan menyebut angka 59 sebagai register administrasi final yang disahkan kelurahan sebelum menerima daftar resmi terbaru."
+  },
+  "next_verification_request": [
+    "Register resmi Kelurahan Balai Gadang yang memuat seluruh nomor RW dan RT.",
+    "Tanggal berlaku atau surat keputusan pembentukan/perubahan RT/RW.",
+    "Konfirmasi tertulis khusus untuk RW XI."
+  ]
+}
