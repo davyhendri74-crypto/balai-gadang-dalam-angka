@@ -162,6 +162,10 @@ jobs:
       - name: Validate RT RW source comparison data
         run: |
           node -e "const d=JSON.parse(require('node:fs').readFileSync('data/rt-rw-source-comparison.json','utf8')); const sum=d.dlh_rw_summary.reduce((a,x)=>a+x.rt_registered,0); if(d.dlh_rw_summary.length!==14 || sum!==59 || d.totals.dasawisma_rw!==5 || d.totals.dasawisma_rt!==25 || d.status!=='provisional_requires_official_reconciliation') process.exit(1); console.log('RT RW source comparison assertions passed')"
+      - name: Validate cross-domain indicator integrity
+        run: |
+          node --check scripts/validate-cross-domain-integrity.mjs
+          node scripts/validate-cross-domain-integrity.mjs data/indicator-registry.json data/rt-rw-source-comparison.json
       - name: Validate RT RW evidence register
         run: node scripts/validate-rt-rw-evidence.mjs data/rt-rw-source-comparison.json data/rt-rw-official-evidence.json
       - name: Check RT RW dashboard module
