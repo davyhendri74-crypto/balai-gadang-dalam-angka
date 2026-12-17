@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "model_id": "balai-gadang-rw-development-priority",
+  "status": "methodology_ready_data_pending",
+  "geography": {
+    "level": "rw",
+    "expected_units": 14
+  },
+  "scale": {
+    "min": 0,
+    "max": 100,
+    "direction": "higher_means_greater_need"
+  },
+  "domains": [
+    {
+      "code": "HOUSING",
+      "label": "Kerentanan perumahan",
+      "weight": 0.4,
+      "required_inputs": [
+        "proporsi_rumah_tidak_layak",
+        "proporsi_kepadatan_hunian"
+      ],
+      "method": "Rata-rata berbobot indikator setelah normalisasi 0–100; nilai lebih tinggi menunjukkan kebutuhan intervensi lebih besar."
+    },
+    {
+      "code": "SANITATION",
+      "label": "Kesenjangan sanitasi",
+      "weight": 0.35,
+      "required_inputs": [
+        "proporsi_rumah_tanpa_sanitasi_layak",
+        "proporsi_rumah_tanpa_akses_air_layak"
+      ],
+      "method": "Rata-rata indikator kesenjangan sanitasi yang tersedia; nilai lebih tinggi menunjukkan kebutuhan lebih besar."
+    },
+    {
+      "code": "ACCESS",
+      "label": "Keterbatasan akses fasilitas",
+      "weight": 0.25,
+      "required_inputs": [
+        "median_network_distance_to_basic_services",
+        "share_population_beyond_access_threshold"
+      ],
+      "method": "Skor aksesibilitas dibalik sehingga jarak/penduduk di luar ambang yang lebih tinggi menghasilkan skor kebutuhan lebih tinggi."
+    }
+  ],
+  "aggregation": "priority_score = 0.40*HOUSING + 0.35*SANITATION + 0.25*ACCESS",
+  "publication_rules": [
+    "Hanya bandingkan RW dengan seluruh domain tersedia, tervalidasi, dan periode referensinya sebanding.",
+    "Jangan mengimputasi nilai kosong menjadi nol.",
+    "Jangan menerbitkan ranking parsial sebagai ranking keseluruhan.",
+    "Tampilkan nilai domain, skor total, periode, sumber, metode normalisasi, dan confidence/data coverage.",
+    "Bobot adalah parameter kebijakan awal dan harus disetujui pemangku kepentingan sebelum dipakai untuk keputusan anggaran."
+  ],
+  "required_spatial_inputs": [
+    "official_rw_polygon",
+    "verified_road_network",
+    "verified_facility_points",
+    "population_or_household_weighted_origins"
+  ],
+  "spatial_method": "Network distance on a routable road graph; report service-specific thresholds and network coverage. Euclidean distance is not a substitute for network access.",
+  "current_data_state": "No verified RW polygons, housing/sanitation observations, road network, or facility inventory registered as production inputs. No RW ranking can be calculated yet."
+}
