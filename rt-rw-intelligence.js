@@ -9,17 +9,21 @@
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;};
  function metric(label,value){const c=el("div","card trust-metric");c.append(el("div","metric-label",label),el("div","metric",value));metrics.append(c);}
  async function load(){
-  status.textContent="Memuat perbandingan struktur RT/RW…";
+  status.textContent="Memuat perbandingan struktur RT/RW dan bukti silang…";
   try{
-   const response=await fetch("data/rt-rw-source-comparison.json",{cache:"no-store"});
-   if(!response.ok)throw new Error("HTTP "+response.status);
-   const d=await response.json();
+   const [comparisonResponse,evidenceResponse]=await Promise.all([
+    fetch("data/rt-rw-source-comparison.json",{cache:"no-store"}),
+    fetch("data/rt-rw-official-evidence.json",{cache:"no-store"})
+   ]);
+   if(!comparisonResponse.ok)throw new Error("Snapshot perbandingan HTTP "+comparisonResponse.status);
+   const d=await comparisonResponse.json();
+   const evidence=evidenceResponse.ok?await evidenceResponse.json():null;
    if(!Array.isArray(d.dlh_rw_summary)||!d.totals||!d.reconciliation)throw new Error("Kontrak data RT/RW tidak lengkap.");
    metrics.replaceChildren();
    metric("RW menurut DLH",d.totals.dlh_rw);
-   metric("RT menurut DLH",d.totals.dlh_rt_registered);
+   metric("RT terdaftar DLH",d.totals.dlh_rt_registered);
    metric("RW menurut Dasawisma",d.totals.dasawisma_rw);
-   metric("RT menurut Dasawisma",d.totals.dasawisma_rt);
+   metric("RT pada Dasawisma",d.totals.dasawisma_rt);
    table.replaceChildren();
    const head=el("tr");
    ["RW","RT terdaftar DLH","Total RT","Progres"].forEach(x=>head.append(el("th","",x)));
@@ -37,8 +41,19 @@
    (d.reconciliation.caveats||[]).forEach(item=>note.append(el("p","", "• "+item)));
    const links=el("div","actions");
    d.sources.forEach(source=>{const a=el("a","btn secondary","Buka "+source.publisher);a.href=source.url;a.target="_blank";a.rel="noopener noreferrer";links.append(a);});
+   if(evidence&&Array.isArray(evidence.evidence)){
+    note.append(el("hr",""));
+    note.append(el("strong","","BUKTI SILANG DOKUMEN"));
+    evidence.evidence.forEach(source=>{
+     const p=el("p","");
+     p.append(document.createTextNode(source.publisher+": "+source.evidence+" "));
+     const a=el("a","","Lihat sumber");a.href=source.url;a.target="_blank";a.rel="noopener noreferrer";p.append(a);
+     note.append(p);
+    });
+    note.append(el("p","", "Status: "+evidence.status+". Bukti alamat parsial tidak dapat digunakan untuk menghitung total RT seluruh kelurahan."));
+   }
    note.append(links);
-   status.textContent="Snapshot sumber dimuat ("+d.observation_date+"). Data masih provisional; tidak ada angka KK/penduduk yang diimpor.";
+   status.textContent="Snapshot sumber dimuat ("+d.observation_date+"). Bukti silang dokumen ditampilkan terpisah; register administrasi final tetap menunggu konfirmasi kelurahan.";
   }catch(error){status.textContent="Gagal memuat data RT/RW: "+error.message;}
  }
  load();
