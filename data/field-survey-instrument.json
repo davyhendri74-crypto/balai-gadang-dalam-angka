@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "instrument_id": "BG-HOUSEHOLD-BASELINE-2026",
+  "title": "Instrumen baseline kondisi rumah, sanitasi, dan akses layanan",
+  "geography": {
+    "kelurahan": "Balai Gadang",
+    "expected_rw": 14,
+    "rt_code_format": "integer"
+  },
+  "unit_of_observation": "anonymous_household",
+  "privacy": {
+    "public_release": "aggregated_by_rw_only",
+    "prohibited_fields": [
+      "nama",
+      "nik",
+      "kk",
+      "nomor_telepon",
+      "email",
+      "alamat_lengkap",
+      "latitude_presisi",
+      "longitude_presisi"
+    ],
+    "coordinate_policy": "Do not collect household coordinates in this public baseline template. If operationally necessary, collect separately under restricted access and documented consent.",
+    "minimum_public_cell_size": 10
+  },
+  "fields": [
+    {
+      "name": "survey_id",
+      "type": "string",
+      "required": true,
+      "description": "ID acak non-identifying; no name, NIK or KK."
+    },
+    {
+      "name": "rw",
+      "type": "integer",
+      "required": true,
+      "min": 1,
+      "max": 14
+    },
+    {
+      "name": "rt",
+      "type": "integer",
+      "required": true,
+      "min": 1,
+      "max": 99
+    },
+    {
+      "name": "roof_condition",
+      "type": "enum",
+      "required": true,
+      "values": [
+        "good",
+        "minor_damage",
+        "major_damage",
+        "unsafe",
+        "unknown"
+      ]
+    },
+    {
+      "name": "wall_condition",
+      "type": "enum",
+      "required": true,
+      "values": [
+        "good",
+        "minor_damage",
+        "major_damage",
+        "unsafe",
+        "unknown"
+      ]
+    },
+    {
+      "name": "floor_condition",
+      "type": "enum",
+      "required": true,
+      "values": [
+        "good",
+        "minor_damage",
+        "major_damage",
+        "unsafe",
+        "unknown"
+      ]
+    },
+    {
+      "name": "household_members",
+      "type": "integer",
+      "required": true,
+      "min": 1,
+      "max": 30
+    },
+    {
+      "name": "sleeping_rooms",
+      "type": "integer",
+      "required": true,
+      "min": 1,
+      "max": 15
+    },
+    {
+      "name": "drinking_water_source",
+      "type": "enum",
+      "required": true,
+      "values": [
+        "piped",
+        "protected_well",
+        "unprotected_well",
+        "refill",
+        "surface_water",
+        "other",
+        "unknown"
+      ]
+    },
+    {
+      "name": "toilet_access",
+      "type": "enum",
+      "required": true,
+      "values": [
+        "private",
+        "shared",
+        "none",
+        "unknown"
+      ]
+    },
+    {
+      "name": "septic_or_wastewater",
+      "type": "enum",
+      "required": true,
+      "values": [
+        "safe_septic",
+        "unsafe_septic",
+        "direct_discharge",
+        "communal_system",
+        "unknown"
+      ]
+    },
+    {
+      "name": "drainage_condition",
+      "type": "enum",
+      "required": true,
+      "values": [
+        "adequate",
+        "inadequate",
+        "none",
+        "unknown"
+      ]
+    },
+    {
+      "name": "nearest_basic_facility_type",
+      "type": "enum",
+      "required": true,
+      "values": [
+        "primary_school",
+        "health_center",
+        "market",
+        "public_service",
+        "other",
+        "unknown"
+      ]
+    },
+    {
+      "name": "network_travel_minutes",
+      "type": "number",
+      "required": false,
+      "min": 0,
+      "max": 240,
+      "description": "Surveyor-recorded travel time; not a substitute for network routing."
+    },
+    {
+      "name": "reference_date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "enumerator_code",
+      "type": "string",
+      "required": true,
+      "description": "Internal enumerator code, not personal name."
+    },
+    {
+      "name": "verification_status",
+      "type": "enum",
+      "required": true,
+      "values": [
+        "draft",
+        "submitted",
+        "verified",
+        "rejected"
+      ]
+    }
+  ],
+  "scoring_guidance": {
+    "housing": "Derive an RW-level share of households with any major_damage or unsafe structural component; publish denominator and missingness.",
+    "sanitation": "Derive separate proportions for no/shared toilet, unsafe septic/direct discharge, and inadequate/no drainage; do not collapse without documented weights.",
+    "access": "Prefer network distance/time from privacy-protected representative origins to verified facilities; do not use household point coordinates in public outputs.",
+    "ranking": "Do not publish overall rank until all 14 RW have comparable verified domain scores for the same reference period."
+  },
+  "consent": "Before fieldwork, obtain informed consent and explain purpose, voluntary participation, data use, retention, and contact for questions."
+}
