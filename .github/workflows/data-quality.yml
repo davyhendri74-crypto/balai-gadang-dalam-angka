@@ -173,6 +173,10 @@ jobs:
           node --check scripts/build-rw-development-priority.mjs
           node scripts/build-rw-development-priority.mjs data/rw-priority-observations.csv artifacts/rw-priority/report.json data/development-priority-model.json
           node -e "const r=require('./artifacts/rw-priority/report.json'); if(r.rw_count!==14 || r.ranking_published!==false || r.ranked_count!==0 || r.status!=='ranking_withheld_incomplete_or_noncomparable_data') process.exit(1); console.log('Priority engine correctly withholds ranking without verified observations')"
+      - name: Test complete priority ranking with synthetic fixture only
+        run: |
+          node scripts/build-rw-development-priority.mjs tests/fixtures/synthetic-rw-priority.csv artifacts/rw-priority-synthetic/report.json data/development-priority-model.json
+          node -e "const r=require('./artifacts/rw-priority-synthetic/report.json'); const top=r.rows.find(x=>x.rank===1); if(r.ranking_published!==true || r.ranked_count!==14 || top.rw!==14 || top.priority_score!==59.5) process.exit(1); console.log('Synthetic-only ranking fixture passed; no real RW ranking is implied')"
       - name: Check RT RW dashboard module
         run: |
           node --check rt-rw-intelligence.js
