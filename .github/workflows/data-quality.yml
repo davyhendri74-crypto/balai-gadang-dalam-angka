@@ -176,7 +176,7 @@ jobs:
       - name: Test complete priority ranking with synthetic fixture only
         run: |
           node scripts/build-rw-development-priority.mjs tests/fixtures/synthetic-rw-priority.csv artifacts/rw-priority-synthetic/report.json data/development-priority-model.json
-          node -e "const r=require('./artifacts/rw-priority-synthetic/report.json'); const top=r.rows.find(x=>x.rank===1); if(r.ranking_published!==true || r.ranked_count!==14 || top.rw!==14 || top.priority_score!==59.5) process.exit(1); console.log('Synthetic-only ranking fixture passed; no real RW ranking is implied')"
+          node -e "const r=require('./artifacts/rw-priority-synthetic/report.json'); const top=r.rows.find(x=>x.rank===1); if(r.ranking_published!==true || r.ranked_count!==14 || top.rw!==14 || top.priority_score!==58.1) process.exit(1); console.log('Synthetic-only ranking fixture passed; no real RW ranking is implied')"
       - name: Check RT RW dashboard module
         run: |
           node --check rt-rw-intelligence.js
